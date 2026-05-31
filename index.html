@@ -1,0 +1,1854 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>APSC Civil Services — My Study Command Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#faf8f3;--warm:#f5f0e8;--warm2:#ede8dc;--warm3:#e0d9cc;
+  --ink:#1c1917;--ink2:#44403c;--ink3:#78716c;--ink4:#a8a29e;
+  --red:#c0392b;--blue:#1e40af;--green:#166534;--amber:#92400e;
+  --teal:#0f766e;--violet:#5b21b6;--rose:#9f1239;
+  --border:#d6cfc3;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 4px 20px rgba(0,0,0,.08);
+  --font:'DM Sans',system-ui,sans-serif;
+  --display:'Fraunces',Georgia,serif;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--cream);color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.55}
+.app{display:flex;height:100vh}
+
+/* SIDEBAR */
+.sb{width:220px;min-width:220px;background:#1c1917;border-right:none;display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.sb-top{padding:20px 18px 16px;border-bottom:1px solid #2c2825}
+.sb-title{font-family:var(--display);font-size:17px;font-weight:700;color:#faf8f3;letter-spacing:-.3px;line-height:1.2}
+.sb-title span{color:#f59e0b}
+.sb-sub{font-size:10px;color:#78716c;margin-top:3px;font-weight:500;letter-spacing:.5px;text-transform:uppercase}
+.nav-sec{font-size:9px;font-weight:700;color:#57534e;letter-spacing:1.2px;padding:14px 18px 5px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 18px;cursor:pointer;color:#a8a29e;font-size:12px;font-weight:500;border-left:2px solid transparent;transition:all .15s}
+.ni:hover{background:#28211e;color:#e7e5e4}
+.ni.active{background:#27211c;color:#f59e0b;border-left-color:#f59e0b;font-weight:600}
+.ni i{font-size:14px;width:17px;flex-shrink:0}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;background:var(--cream);display:flex;flex-direction:column;min-width:0}
+.topbar{background:var(--cream);border-bottom:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;backdrop-filter:blur(8px)}
+.tb-l .pt{font-family:var(--display);font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.4px}
+.tb-l .ps{font-size:11px;color:var(--ink3);margin-top:1px}
+.tb-r{display:flex;gap:8px;align-items:center}
+.chip{background:var(--warm);border:1px solid var(--border);padding:5px 12px;border-radius:20px;font-size:11px;color:var(--ink2);font-weight:500}
+.btn{padding:7px 16px;border-radius:8px;border:none;cursor:pointer;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:5px;transition:all .14s;font-family:var(--font)}
+.btn-ink{background:var(--ink);color:var(--cream)}.btn-ink:hover{background:#292524}
+.btn-out{background:transparent;border:1.5px solid var(--border);color:var(--ink2)}.btn-out:hover{background:var(--warm)}
+.btn-green{background:#15803d;color:#fff}.btn-green:hover{background:#166534}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{opacity:.9}
+.btn-amber{background:#d97706;color:#fff}.btn-amber:hover{opacity:.9}
+.btn-sm{padding:5px 12px;font-size:11px}
+.content{padding:20px 24px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* CARDS */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.ct{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:13px;display:flex;align-items:center;justify-content:space-between}
+.ct .ctr{font-size:11px;font-weight:500;color:var(--blue);cursor:pointer}
+.ct .ct-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.mb14{margin-bottom:14px}
+
+/* STAT ROW */
+.stat-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.sc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 13px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:box-shadow .15s}
+.sc:hover{box-shadow:var(--shadow-lg)}
+.sc-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.sc-lbl{font-size:9px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.7px}
+.sc-val{font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink);margin:4px 0 2px;letter-spacing:-.5px}
+.sc-sub{font-size:10px;color:var(--ink4)}
+
+/* PROGRESS */
+.pb-row{margin-bottom:9px}
+.pb-meta{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.pb-nm{color:var(--ink2);font-weight:500}.pb-pct{color:var(--ink);font-weight:700}
+.pb-track{height:5px;background:var(--warm2);border-radius:3px}
+.pb-fill{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* FORM */
+select,input[type=text],input[type=number],input[type=date],input[type=time],textarea{
+  background:var(--warm);border:1.5px solid var(--border);color:var(--ink);
+  padding:8px 11px;border-radius:7px;font-size:12px;width:100%;
+  font-family:var(--font);outline:none;transition:border .12s,background .12s;-webkit-appearance:none}
+select:focus,input:focus,textarea:focus{border-color:var(--blue);background:#fff}
+textarea{resize:vertical;min-height:68px}
+label{font-size:11px;font-weight:600;color:var(--ink2);display:block;margin-bottom:4px}
+.fg{margin-bottom:11px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:11px}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.tab{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border);cursor:pointer;font-size:11px;font-weight:600;color:var(--ink2);transition:all .13s;background:#fff}
+.tab:hover{background:var(--warm);border-color:var(--warm3)}
+.tab.active{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* HEATMAP */
+.hm{display:flex;flex-wrap:wrap;gap:3px}
+.hmc{width:13px;height:13px;border-radius:2px;cursor:pointer;transition:transform .1s}
+.hmc:hover{transform:scale(1.4)}
+.hm0{background:var(--warm2)}.hm1{background:#bfdbfe}.hm2{background:#93c5fd}.hm3{background:#3b82f6}.hm4{background:#1d4ed8}
+
+/* TOPIC ITEMS */
+.tp-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:7px;margin-bottom:4px;cursor:pointer;transition:all .12s;border:1.5px solid var(--border);background:var(--warm)}
+.tp-item:hover{background:var(--warm2);border-color:var(--warm3)}
+.tp-item.done{opacity:.5;background:#f0fdf4;border-color:#bbf7d0}
+.tp-cb{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:9px;color:#fff;transition:all .13s}
+.tp-item.done .tp-cb{background:#16a34a;border-color:#16a34a}
+.tp-nm{flex:1;font-size:12px;color:var(--ink);font-weight:500}
+.tp-item.done .tp-nm{text-decoration:line-through;color:var(--ink4)}
+.tp-sub-btn{font-size:10px;color:var(--ink4);cursor:pointer;padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+.tp-sub-btn:hover{background:var(--warm2)}
+
+/* SUBTOPIC */
+.stp-list{padding-left:28px;margin-bottom:4px;border-left:2px solid var(--warm3)}
+.stp-item{display:flex;align-items:center;gap:7px;padding:5px 8px;border-radius:6px;margin-bottom:3px;cursor:pointer;transition:background .1s}
+.stp-item:hover{background:var(--warm)}
+.stp-item.done .stp-cb{background:#16a34a;border-color:#16a34a}
+.stp-item.done .stp-nm{text-decoration:line-through;color:var(--ink4)}
+.stp-cb{width:13px;height:13px;border-radius:3px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:#fff}
+.stp-nm{font-size:11px;color:var(--ink2)}
+
+/* SESSION ROWS */
+.sess-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--border)}
+.sess-row:last-child{border:none}
+.sess-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.sess-body{flex:1;min-width:0}
+.sess-title{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sess-meta{font-size:10px;color:var(--ink3);margin-top:2px}
+.sess-dur{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
+
+/* ACTIVITY TAGS */
+.at{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600}
+.at-read{background:#eff6ff;color:#1d4ed8}
+.at-rev{background:#f0fdf4;color:#15803d}
+.at-cls{background:#fdf4ff;color:#6d28d9}
+.at-prac{background:#fffbeb;color:#92400e}
+.at-news{background:#fff1f2;color:#be123c}
+.at-test{background:#f0f9ff;color:#0369a1}
+.at-gym{background:#fef3c7;color:#78350f}
+.at-break{background:#f1f5f9;color:#475569}
+.at-sleep{background:#1e1b4b;color:#a5b4fc}
+.at-meal{background:#ecfdf5;color:#065f46}
+.at-office{background:#fff7ed;color:#9a3412}
+.at-other{background:#f8fafc;color:#64748b}
+
+/* OFF-SESSION ITEMS */
+.off-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.off-row:last-child{border:none}
+.off-icon{font-size:18px;flex-shrink:0}
+.off-body{flex:1}
+.off-title{font-size:12px;font-weight:600;color:var(--ink)}
+.off-meta{font-size:10px;color:var(--ink3);margin-top:2px}
+.off-dur{font-size:12px;font-weight:700;color:var(--ink2)}
+
+/* TODO */
+.td-row{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;background:var(--warm);border-radius:8px;margin-bottom:7px;border-left:3px solid transparent;transition:all .13s}
+.td-row:hover{background:var(--warm2)}
+.td-row.ph{border-left-color:var(--red)}.td-row.pm{border-left-color:#d97706}.td-row.pl{border-left-color:#16a34a}
+.td-body{flex:1;min-width:0}
+.td-title{font-size:12px;font-weight:600;color:var(--ink)}
+.td-meta{font-size:10px;color:var(--ink3);margin-top:2px}
+
+/* BADGES */
+.badge{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:700;white-space:nowrap}
+.bh{background:#fff1f2;color:var(--red)}.bm{background:#fffbeb;color:#92400e}.bl{background:#f0fdf4;color:#16a34a}
+
+/* NEWS */
+.news-row{padding:10px 0;border-bottom:1px solid var(--border)}
+.news-row:last-child{border:none}
+.news-hl{font-size:12px;font-weight:600;color:var(--ink)}
+.news-notes{font-size:11px;color:var(--ink2);margin-top:5px;background:var(--warm);border-radius:6px;padding:7px 9px;white-space:pre-wrap;border-left:2px solid var(--border)}
+
+/* TIMER */
+.timer-big{font-family:var(--display);font-size:64px;font-weight:900;color:var(--ink);letter-spacing:3px;font-variant-numeric:tabular-nums;text-align:center;padding:30px 0 18px;line-height:1}
+
+/* SYLLABUS TREE */
+.subj-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+.subj-header{display:flex;align-items:center;padding:12px 14px;cursor:pointer;transition:background .12s;gap:10px;border-bottom:1px solid transparent}
+.subj-header:hover{background:var(--warm)}
+.subj-header.open{background:var(--warm);border-bottom-color:var(--border)}
+.subj-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.subj-name{flex:1;font-size:13px;font-weight:700;color:var(--ink)}
+.subj-prog{font-size:11px;color:var(--ink3);font-weight:500}
+.subj-chevron{font-size:14px;color:var(--ink4);transition:transform .2s}
+.subj-header.open .subj-chevron{transform:rotate(90deg)}
+.subj-body{display:none;padding:10px 14px 12px}
+.subj-header.open+.subj-body{display:block}
+
+.lesson-item{margin-bottom:8px;border-radius:8px;border:1px solid var(--border);overflow:hidden}
+.lesson-header{display:flex;align-items:center;gap:8px;padding:8px 11px;background:var(--warm);cursor:pointer;transition:background .12s}
+.lesson-header:hover{background:var(--warm2)}
+.lesson-header.open{background:var(--warm2)}
+.lesson-name{flex:1;font-size:12px;font-weight:600;color:var(--ink2)}
+.lesson-count{font-size:10px;color:var(--ink3)}
+.lesson-chev{font-size:12px;color:var(--ink4);transition:transform .18s}
+.lesson-header.open .lesson-chev{transform:rotate(90deg)}
+.lesson-body{display:none;padding:8px 11px;background:#fff}
+.lesson-header.open+.lesson-body{display:block}
+
+.topic-row{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:6px;margin-bottom:3px;cursor:pointer;transition:background .1s;border:1px solid transparent}
+.topic-row:hover{background:var(--warm);border-color:var(--border)}
+.topic-row.done{opacity:.5}
+.topic-cb2{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:8px;color:#fff}
+.topic-row.done .topic-cb2{background:#16a34a;border-color:#16a34a}
+.topic-nm2{flex:1;font-size:11px;color:var(--ink2);font-weight:500}
+.topic-row.done .topic-nm2{text-decoration:line-through;color:var(--ink4)}
+.subtopic-list{padding-left:20px;border-left:2px solid var(--warm3);margin:4px 0 4px 7px}
+.subtopic-row{display:flex;align-items:center;gap:7px;padding:4px 7px;border-radius:5px;cursor:pointer;transition:background .1s}
+.subtopic-row:hover{background:var(--warm)}
+.subtopic-row.done{opacity:.5}
+.stcb{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--border);flex-shrink:0;font-size:7px;color:#fff;display:flex;align-items:center;justify-content:center}
+.subtopic-row.done .stcb{background:#16a34a;border-color:#16a34a}
+.stnm{font-size:11px;color:var(--ink3)}
+.subtopic-row.done .stnm{text-decoration:line-through;color:var(--ink4)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:var(--warm)}::-webkit-scrollbar-thumb{background:var(--warm3);border-radius:3px}
+
+/* CHARTS */
+.cw{position:relative;width:100%;height:185px}
+.cw-lg{position:relative;width:100%;height:230px}
+
+/* EMPTY */
+.empty{color:var(--ink4);font-size:12px;padding:20px 0;text-align:center}
+
+/* SECTION HEAD */
+.sec-head{font-family:var(--display);font-size:14px;font-weight:700;color:var(--ink);margin:16px 0 10px;display:flex;align-items:center;gap:8px}
+.sec-head::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* INPUT GROUPS */
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1}
+
+/* DAILY VIEW TIMELINE */
+.timeline-item{display:flex;gap:12px;margin-bottom:2px;position:relative}
+.timeline-item::before{content:'';position:absolute;left:43px;top:22px;bottom:-2px;width:1px;background:var(--border)}
+.timeline-item:last-child::before{display:none}
+.tl-time{font-size:10px;color:var(--ink3);width:38px;text-align:right;padding-top:9px;flex-shrink:0;font-weight:600}
+.tl-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:6px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;z-index:1;position:relative}
+.tl-card{flex:1;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:8px 11px;margin-bottom:6px}
+.tl-title{font-size:12px;font-weight:600;color:var(--ink)}
+.tl-sub{font-size:10px;color:var(--ink3);margin-top:2px}
+.tl-dur{font-size:11px;font-weight:700;color:var(--ink2)}
+</style>
+
+<style>
+body{
+background:linear-gradient(135deg,#0b1020,#111827,#1e1b4b,#0f172a)!important;
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+}
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+#loginScreen{
+position:fixed;inset:0;z-index:99999;
+display:flex;align-items:center;justify-content:center;
+background:rgba(3,7,18,.92);
+backdrop-filter:blur(20px);
+}
+.login-card{
+width:420px;max-width:92%;
+padding:40px;border-radius:28px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+backdrop-filter:blur(30px);
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+color:white;
+}
+.login-card h1{font-size:32px;margin-bottom:10px}
+.login-card p{opacity:.75;margin-bottom:20px}
+.login-card input{
+width:100%;padding:14px;margin:8px 0;border-radius:14px;
+border:1px solid rgba(255,255,255,.15);
+background:rgba(255,255,255,.08);color:white;
+}
+.login-btn{
+width:100%;padding:14px;border:none;border-radius:14px;
+cursor:pointer;font-weight:700;color:white;
+background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+}
+</style>
+
+
+<style id="web3-upgrade">
+:root{
+--glass:rgba(255,255,255,.08)!important;
+--glass-border:rgba(255,255,255,.12)!important;
+}
+body,.main,.content{
+background:linear-gradient(135deg,#0b1020,#111827,#1e1b4b,#0f172a)!important;
+color:#e5e7eb!important;
+}
+.main{background:transparent!important}
+.topbar,.card,.sc,.subj-card,.tl-card{
+background:rgba(255,255,255,.06)!important;
+backdrop-filter:blur(20px)!important;
+border:1px solid rgba(255,255,255,.12)!important;
+color:white!important;
+}
+.topbar{position:sticky}
+.sb{
+background:rgba(10,15,30,.75)!important;
+backdrop-filter:blur(25px)!important;
+}
+.pt,.ps,.ct,.sc-val,.sc-lbl,.sc-sub,label,.subj-name,.lesson-name,.topic-nm2,.stnm,.news-hl,.td-title,.td-meta{
+color:#f3f4f6!important;
+}
+input,select,textarea,.chip{
+background:rgba(255,255,255,.08)!important;
+color:white!important;
+border:1px solid rgba(255,255,255,.15)!important;
+}
+#profileBox{
+display:flex;align-items:center;gap:12px;
+padding:8px 14px;border-radius:16px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.15);
+color:white;
+}
+#logoutBtn{
+background:#ef4444;color:white;border:none;
+padding:8px 12px;border-radius:10px;cursor:pointer;
+}
+</style>
+
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-card">
+    <h1>Welcome</h1>
+    <p>APSC Study Command Centre</p>
+    <input id="loginUser" placeholder="User ID">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button class="login-btn" onclick="loginApp()">Sign In</button>
+    <div id="loginMsg" style="margin-top:10px;color:#fca5a5"></div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<div class="sb">
+  <div class="sb-top">
+    <div class="sb-title">APSC <span>Prep</span></div>
+    <div class="sb-sub">Civil Services · 2026</div>
+  </div>
+  <nav>
+    <div class="nav-sec">Home</div>
+    <div class="ni active" onclick="showPage('dash')"><i class="ti ti-layout-dashboard"></i>Dashboard</div>
+    <div class="ni" onclick="showPage('daily')"><i class="ti ti-calendar-day"></i>Daily View</div>
+    <div class="ni" onclick="showPage('timer')"><i class="ti ti-player-play"></i>Study Timer</div>
+    <div class="ni" onclick="showPage('analytics')"><i class="ti ti-chart-line"></i>Analytics</div>
+    <div class="nav-sec">Syllabus</div>
+    <div class="ni" onclick="showPage('syllabus')"><i class="ti ti-books"></i>Full Syllabus</div>
+    <div class="nav-sec">Daily Practice</div>
+    <div class="ni" onclick="showPage('newspaper')"><i class="ti ti-news"></i>Newspaper Log</div>
+    <div class="ni" onclick="showPage('todo')"><i class="ti ti-checklist"></i>Study Plan</div>
+    <div class="nav-sec">Log & Track</div>
+    <div class="ni" onclick="showPage('log')"><i class="ti ti-history"></i>Session Log</div>
+    <div class="ni" onclick="showPage('offlog')"><i class="ti ti-clock-off"></i>Off-Session Log</div>
+    <div class="ni" onclick="showPage('add')"><i class="ti ti-plus"></i>Add Entry</div>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="pt" id="page-title">My Dashboard</div>
+      <div class="ps" id="page-sub">Today's overview</div>
+    </div>
+    <div class="tb-r">
+      <div class="chip" id="top-date"></div>
+      <button class="btn btn-ink btn-sm" onclick="showPage('timer')"><i class="ti ti-player-play"></i> Start Study</button>
+      <div id="profileBox">
+        <div>
+          <div id="profileName"><b>SUMAN BAISHYA</b></div>
+          <div id="profileExam" style="font-size:11px;opacity:.8">APSC CCE 2026</div>
+        </div>
+      </div>
+      <button id="logoutBtn" onclick="logoutApp()">Logout</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+<!-- ══════════════════ DASHBOARD ══════════════════ -->
+<div class="page active" id="page-dash">
+  <div class="stat-row">
+    <div class="sc"><div class="sc-accent" style="background:#1e40af"></div><div class="sc-lbl">Today Study</div><div class="sc-val" id="d-today">0h</div><div class="sc-sub">logged time</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#0f766e"></div><div class="sc-lbl">This Week</div><div class="sc-val" id="d-week">0h</div><div class="sc-sub">weekly total</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#166534"></div><div class="sc-lbl">Syllabus Done</div><div class="sc-val" id="d-topics">0%</div><div class="sc-sub">topics completed</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#92400e"></div><div class="sc-lbl">Sessions</div><div class="sc-val" id="d-sess">0</div><div class="sc-sub">total logged</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#c0392b"></div><div class="sc-lbl">Day Streak</div><div class="sc-val" id="d-streak">0</div><div class="sc-sub">days in a row</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="ct">Study Hours — Last 14 Days <span class="ctr" onclick="showPage('analytics')">Full analytics →</span></div>
+      <div class="cw"><canvas id="c-dashline" role="img" aria-label="Daily study hours line chart">Daily hours</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ct">Activity Breakdown</div>
+      <div class="cw"><canvas id="c-dashact" role="img" aria-label="Activity type breakdown">Activity types</canvas></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Subject Progress <span class="ctr" onclick="showPage('syllabus')">View syllabus →</span></div>
+      <div id="dash-subj"></div>
+    </div>
+    <div class="card">
+      <div class="ct">Today's Timeline <span class="ctr" onclick="showPage('daily')">Full view →</span></div>
+      <div id="dash-today" style="max-height:230px;overflow-y:auto"></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ct">What I Studied — This Week</div>
+      <div id="dash-week" style="max-height:200px;overflow-y:auto"></div>
+    </div>
+    <div class="card">
+      <div class="ct">Upcoming Tasks <span class="ctr" onclick="showPage('todo')">View all →</span></div>
+      <div id="dash-todo"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ct">Monthly Heatmap <span id="hm-lbl" class="ctr"></span></div>
+    <div class="hm" id="heatmap"></div>
+    <div style="display:flex;gap:5px;align-items:center;margin-top:8px;font-size:10px;color:var(--ink4)">
+      Less <span class="hmc hm0"></span><span class="hmc hm1"></span><span class="hmc hm2"></span><span class="hmc hm3"></span><span class="hmc hm4"></span> More
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ DAILY VIEW ══════════════════ -->
+<div class="page" id="page-daily">
+  <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
+    <input type="date" id="dv-date" style="width:160px" onchange="renderDailyView()"/>
+    <button class="btn btn-out btn-sm" onclick="setDailyViewToday()">Today</button>
+    <button class="btn btn-out btn-sm" onclick="moveDailyView(-1)">← Prev</button>
+    <button class="btn btn-out btn-sm" onclick="moveDailyView(1)">Next →</button>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <div id="dv-study-total" style="font-size:12px;color:var(--ink2);font-weight:600;padding:6px 14px;background:#fff;border:1.5px solid var(--border);border-radius:8px"></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card" style="max-height:600px;overflow-y:auto">
+      <div class="ct">Day Timeline</div>
+      <div id="dv-timeline"></div>
+    </div>
+    <div>
+      <div class="card mb14">
+        <div class="ct">Today's Study Sessions</div>
+        <div id="dv-study-list" style="max-height:200px;overflow-y:auto"></div>
+      </div>
+      <div class="card">
+        <div class="ct">Off-Session Activities</div>
+        <div id="dv-off-list" style="max-height:200px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TIMER ══════════════════ -->
+<div class="page" id="page-timer">
+  <div class="card" style="max-width:520px;margin:0 auto">
+    <div class="ct">Study Timer</div>
+    <div class="fr">
+      <div class="fg" style="margin-bottom:0"><label>Subject</label><select id="t-subj" onchange="timerSubjChange()"></select></div>
+      <div class="fg" style="margin-bottom:0"><label>Activity Type</label>
+        <select id="t-act">
+          <option value="reading">📖 Reading</option>
+          <option value="revision">🔁 Revision</option>
+          <option value="online-class">💻 Online Class</option>
+          <option value="practice">✏️ Practice / Writing</option>
+          <option value="newspaper">📰 Newspaper</option>
+          <option value="test">📝 Mock Test</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr" style="margin-top:8px">
+      <div class="fg" style="margin-bottom:0"><label>Lesson / Chapter</label><select id="t-lesson"></select></div>
+      <div class="fg" style="margin-bottom:0"><label>Topic</label><select id="t-topic-sel"></select></div>
+    </div>
+    <div class="fg" style="margin-top:8px"><label>Sub-topic / Notes</label><input type="text" id="t-subtopic" placeholder="What specifically are you studying?"/></div>
+    <div class="timer-big" id="t-disp">00:00:00</div>
+    <div style="font-size:12px;color:var(--ink3);text-align:center;margin-bottom:20px" id="t-status">Ready to study</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-ink" id="tb-start" onclick="tmrStart()"><i class="ti ti-player-play"></i> Start</button>
+      <button class="btn btn-out" id="tb-pause" onclick="tmrPause()" style="display:none"><i class="ti ti-player-pause"></i> Pause</button>
+      <button class="btn btn-green" id="tb-save" onclick="tmrSave()" style="display:none"><i class="ti ti-check"></i> Save</button>
+      <button class="btn btn-red btn-sm" id="tb-reset" onclick="tmrReset()" style="display:none"><i class="ti ti-refresh"></i></button>
+    </div>
+    <div id="t-fb" style="text-align:center;margin-top:12px;font-size:12px;color:#16a34a;min-height:16px"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ ANALYTICS ══════════════════ -->
+<div class="page" id="page-analytics">
+  <div class="stat-row" style="grid-template-columns:repeat(3,1fr)">
+    <div class="sc"><div class="sc-accent" style="background:#1e40af"></div><div class="sc-lbl">Total Hours</div><div class="sc-val" id="an-total">0h</div><div class="sc-sub">all time</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#0f766e"></div><div class="sc-lbl">This Month</div><div class="sc-val" id="an-month">0h</div><div class="sc-sub">monthly total</div></div>
+    <div class="sc"><div class="sc-accent" style="background:#166534"></div><div class="sc-lbl">Daily Avg</div><div class="sc-val" id="an-avg">0h</div><div class="sc-sub">per study day</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">Daily Hours — Last 30 Days</div><div class="cw-lg"><canvas id="c-d30" role="img">Daily hours</canvas></div></div>
+    <div class="card"><div class="ct">Hours by Subject</div><div class="cw-lg"><canvas id="c-subj" role="img">By subject</canvas></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">Monthly Totals (6 months)</div><div class="cw"><canvas id="c-month" role="img">Monthly</canvas></div></div>
+    <div class="card"><div class="ct">Activity Type Split</div><div class="cw"><canvas id="c-acts" role="img">Activity types</canvas></div></div>
+  </div>
+  <div class="card mb14"><div class="ct">Hourly Distribution — When Do You Study Most?</div><div class="cw"><canvas id="c-hourly" role="img">Hourly</canvas></div></div>
+</div>
+
+<!-- ══════════════════ SYLLABUS ══════════════════ -->
+<div class="page" id="page-syllabus">
+  <div class="tabs" id="syl-tabs">
+    <div class="tab active" onclick="sylFilter('all',this)">All Subjects</div>
+    <div class="tab" onclick="sylFilter('general',this)">General Studies</div>
+    <div class="tab" onclick="sylFilter('assam',this)">Assam & NE</div>
+    <div class="tab" onclick="sylFilter('language',this)">Language & Essay</div>
+    <div class="tab" onclick="sylFilter('optional',this)">Optional</div>
+    <div class="tab" onclick="sylFilter('csat',this)">CSAT</div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+    <input type="text" id="syl-search" placeholder="Search subject, lesson, topic..." style="max-width:300px" oninput="sylSearch()"/>
+    <button class="btn btn-out btn-sm" onclick="addCustomSubject()"><i class="ti ti-plus"></i> Add Subject</button>
+    <div style="margin-left:auto;font-size:11px;color:var(--ink3)" id="syl-stats"></div>
+  </div>
+  <div id="syl-list"></div>
+  <div id="syl-add-form" style="display:none" class="card" style="margin-top:14px">
+    <div class="ct">Add Custom Subject</div>
+    <div class="fr">
+      <div class="fg" style="margin-bottom:0"><label>Subject Name</label><input type="text" id="csubj-name" placeholder="e.g. Public Admin"/></div>
+      <div class="fg" style="margin-bottom:0"><label>Category</label>
+        <select id="csubj-cat"><option value="general">General Studies</option><option value="assam">Assam & NE</option><option value="optional">Optional</option><option value="language">Language</option><option value="csat">CSAT</option></select>
+      </div>
+    </div>
+    <button class="btn btn-ink btn-sm" onclick="saveCustomSubject()">Add Subject</button>
+    <button class="btn btn-out btn-sm" onclick="cancelAddSubject()" style="margin-left:6px">Cancel</button>
+  </div>
+</div>
+
+<!-- ══════════════════ NEWSPAPER ══════════════════ -->
+<div class="page" id="page-newspaper">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Add News Entry</div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Date</label><input type="date" id="np-date"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Source</label>
+          <select id="np-src"><option>The Hindu</option><option>Indian Express</option><option>Assam Tribune</option><option>The Telegraph</option><option>PIB / PRS</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:8px"><label>Headline / Topic</label><input type="text" id="np-hl" placeholder="Today's important topic"/></div>
+      <div class="fg"><label>Category</label>
+        <select id="np-cat">
+          <option>Polity & Governance</option><option>Economy & Finance</option><option>International Relations</option>
+          <option>Environment & Ecology</option><option>Science & Technology</option><option>Social Issues</option>
+          <option>Assam & Northeast</option><option>Defence & Security</option><option>Awards & Persons</option>
+          <option>Reports & Indices</option><option>Agriculture</option><option>Infrastructure</option>
+        </select>
+      </div>
+      <div class="fg"><label>Key Points / APSC Relevance</label><textarea id="np-notes" placeholder="Bullet points, facts, potential questions for APSC Prelims/Mains..."></textarea></div>
+      <button class="btn btn-ink" style="width:100%" onclick="addNews()"><i class="ti ti-check"></i> Save Entry</button>
+      <div id="np-fb" style="margin-top:8px;font-size:12px;color:#16a34a;text-align:center;min-height:16px"></div>
+    </div>
+    <div class="card">
+      <div class="ct">News Archive <span id="np-cnt" class="ctr"></span></div>
+      <div class="tabs" id="np-tabs" style="margin-bottom:10px">
+        <div class="tab active" onclick="filterNews('',this)">All</div>
+        <div class="tab" onclick="filterNews('Polity & Governance',this)">Polity</div>
+        <div class="tab" onclick="filterNews('Economy & Finance',this)">Economy</div>
+        <div class="tab" onclick="filterNews('Assam & Northeast',this)">Assam</div>
+        <div class="tab" onclick="filterNews('Environment & Ecology',this)">Env</div>
+      </div>
+      <div id="np-list" style="max-height:500px;overflow-y:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ TODO ══════════════════ -->
+<div class="page" id="page-todo">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Add Task</div>
+      <div class="fg"><label>Task Description</label><input type="text" id="td-title" placeholder="What needs to be done?"/></div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Subject</label><select id="td-subj"><option value="">— General —</option></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Activity</label>
+          <select id="td-act"><option>Reading</option><option>Revision</option><option>Online Class</option><option>Practice</option><option>Newspaper</option><option>Mock Test</option></select>
+        </div>
+      </div>
+      <div class="fr" style="margin-top:8px">
+        <div class="fg" style="margin-bottom:0"><label>Due Date</label><input type="date" id="td-date"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Priority</label>
+          <select id="td-pri"><option value="h">🔴 High</option><option value="m" selected>🟡 Medium</option><option value="l">🟢 Low</option></select>
+        </div>
+      </div>
+      <button class="btn btn-ink" style="width:100%;margin-top:12px" onclick="addTodo()"><i class="ti ti-plus"></i> Add Task</button>
+    </div>
+    <div>
+      <div class="tabs">
+        <div class="tab active" onclick="filterTodo('all',this)">Pending</div>
+        <div class="tab" onclick="filterTodo('h',this)">High</div>
+        <div class="tab" onclick="filterTodo('m',this)">Medium</div>
+        <div class="tab" onclick="filterTodo('done',this)">Done</div>
+      </div>
+      <div id="td-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SESSION LOG ══════════════════ -->
+<div class="page" id="page-log">
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center">
+    <select id="lf-subj" onchange="renderLog()" style="width:160px"><option value="">All Subjects</option></select>
+    <select id="lf-act" onchange="renderLog()" style="width:140px">
+      <option value="">All Types</option>
+      <option value="reading">Reading</option><option value="revision">Revision</option>
+      <option value="online-class">Online Class</option><option value="practice">Practice</option>
+      <option value="newspaper">Newspaper</option><option value="test">Mock Test</option>
+    </select>
+    <input type="date" id="lf-date" onchange="renderLog()" style="width:150px"/>
+    <button class="btn btn-out btn-sm" onclick="clearLogF()"><i class="ti ti-x"></i> Clear</button>
+  </div>
+  <div class="card"><div class="ct">Study Sessions <span id="log-cnt" class="ctr"></span></div><div id="log-list"></div></div>
+</div>
+
+<!-- ══════════════════ OFF-SESSION LOG ══════════════════ -->
+<div class="page" id="page-offlog">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Log Off-Session Activity</div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Date</label><input type="date" id="off-date"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Time</label><input type="time" id="off-time"/></div>
+      </div>
+      <div class="fg" style="margin-top:8px"><label>Activity Type</label>
+        <select id="off-type">
+          <option value="gym">🏋️ Gym / Exercise</option>
+          <option value="sleep">😴 Sleep</option>
+          <option value="lunch">🍱 Lunch</option>
+          <option value="dinner">🍽️ Dinner</option>
+          <option value="breakfast">🥞 Breakfast</option>
+          <option value="office">🏢 Office / Work</option>
+          <option value="break">☕ Short Break</option>
+          <option value="travel">🚌 Travel / Commute</option>
+          <option value="family">👨‍👩‍👧 Family Time</option>
+          <option value="entertainment">📺 Entertainment / Rest</option>
+          <option value="prayer">🙏 Prayer / Meditation</option>
+          <option value="other">📌 Other</option>
+        </select>
+      </div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Duration (mins)</label><input type="number" id="off-dur" placeholder="30" min="1"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Notes (optional)</label><input type="text" id="off-notes" placeholder="Any notes"/></div>
+      </div>
+      <button class="btn btn-ink" style="width:100%;margin-top:12px" onclick="addOffSess()"><i class="ti ti-plus"></i> Log Activity</button>
+      <div id="off-fb" style="margin-top:8px;font-size:12px;color:#16a34a;text-align:center;min-height:16px"></div>
+    </div>
+    <div class="card">
+      <div class="ct">Off-Session History <span id="off-cnt" class="ctr"></span></div>
+      <div id="off-list" style="max-height:500px;overflow-y:auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ADD ENTRY ══════════════════ -->
+<div class="page" id="page-add">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Log Study Session Manually</div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Subject</label><select id="a-subj" onchange="addSubjChange()"></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Activity</label>
+          <select id="a-act">
+            <option value="reading">📖 Reading</option><option value="revision">🔁 Revision</option>
+            <option value="online-class">💻 Online Class</option><option value="practice">✏️ Practice</option>
+            <option value="newspaper">📰 Newspaper</option><option value="test">📝 Mock Test</option>
+          </select>
+        </div>
+      </div>
+      <div class="fr" style="margin-top:8px">
+        <div class="fg" style="margin-bottom:0"><label>Lesson</label><select id="a-lesson"></select></div>
+        <div class="fg" style="margin-bottom:0"><label>Topic</label><select id="a-topic-sel"></select></div>
+      </div>
+      <div class="fg" style="margin-top:8px"><label>Sub-topic / What specifically</label><input type="text" id="a-subtopic" placeholder="Sub-topic or specific chapter/page"/></div>
+      <div class="fr" style="margin-top:4px">
+        <div class="fg" style="margin-bottom:0"><label>Date</label><input type="date" id="a-date"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Start Time</label><input type="time" id="a-time"/></div>
+      </div>
+      <div class="fr" style="margin-top:8px">
+        <div class="fg" style="margin-bottom:0"><label>Duration (minutes)</label><input type="number" id="a-dur" placeholder="60" min="1" max="600"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Mood</label>
+          <select id="a-mood"><option>😊 Good</option><option>😐 Okay</option><option>😴 Tired</option><option>🔥 Focused</option><option>😤 Distracted</option></select>
+        </div>
+      </div>
+      <div class="fg" style="margin-top:8px"><label>Notes / Key takeaways</label><textarea id="a-notes" placeholder="What did you cover? Key points..."></textarea></div>
+      <button class="btn btn-ink" style="width:100%;margin-top:4px" onclick="addManual()"><i class="ti ti-check"></i> Log Session</button>
+      <div id="a-fb" style="text-align:center;margin-top:10px;font-size:12px;color:#16a34a;min-height:16px"></div>
+    </div>
+    <div class="card">
+      <div class="ct">Quick Log Off-Session</div>
+      <div class="fg"><label>Activity</label>
+        <select id="qa-type">
+          <option value="gym">🏋️ Gym / Exercise</option><option value="sleep">😴 Sleep</option>
+          <option value="lunch">🍱 Lunch</option><option value="dinner">🍽️ Dinner</option>
+          <option value="breakfast">🥞 Breakfast</option><option value="office">🏢 Office / Work</option>
+          <option value="break">☕ Break</option><option value="travel">🚌 Travel</option>
+          <option value="other">📌 Other</option>
+        </select>
+      </div>
+      <div class="fr">
+        <div class="fg" style="margin-bottom:0"><label>Duration (mins)</label><input type="number" id="qa-dur" placeholder="30"/></div>
+        <div class="fg" style="margin-bottom:0"><label>Time</label><input type="time" id="qa-time"/></div>
+      </div>
+      <button class="btn btn-amber" style="width:100%;margin-top:12px" onclick="quickOffLog()"><i class="ti ti-bolt"></i> Quick Log</button>
+      <div id="qa-fb" style="text-align:center;margin-top:8px;font-size:12px;color:#16a34a;min-height:16px"></div>
+    </div>
+  </div>
+</div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+/* ══════════════════════════════════════════
+   FULL APSC SYLLABUS DATA
+   Structure: Subject > Lesson > Topics > Subtopics
+══════════════════════════════════════════ */
+const SYLLABUS_DATA = [
+  {
+    id:'hist', name:'History', color:'#1e40af', cat:'general',
+    lessons:[
+      { id:'hist-ancient', name:'Ancient Indian History', topics:[
+        { id:'h1', name:'Indus Valley Civilisation', subtopics:['Origins & Dating','Major Sites (Harappa, Mohenjo-daro)','Seals & Script','Trade & Economy','Decline Theories'] },
+        { id:'h2', name:'Vedic Age', subtopics:['Early Vedic Period','Later Vedic Period','Society & Economy','Rig Veda & Literature','Religion & Philosophy'] },
+        { id:'h3', name:'Buddhism & Jainism', subtopics:['Life of Gautama Buddha','Four Noble Truths & Eightfold Path','Buddhist Councils','Jain Philosophy','Spread of Buddhism'] },
+        { id:'h4', name:'Mahajanapadas & Magadha', subtopics:['16 Mahajanapadas','Rise of Magadha','Nanda Dynasty','Persian & Greek Invasions'] },
+        { id:'h5', name:'Mauryan Empire', subtopics:['Chandragupta Maurya','Kautilya & Arthashastra','Ashoka — Life & Reign','Ashokan Edicts','Decline of Mauryas'] },
+        { id:'h6', name:'Post-Mauryan Period', subtopics:['Sungas & Kanvas','Indo-Greeks & Kushanas','Satavahanas','Sangam Literature & South India'] },
+        { id:'h7', name:'Gupta Empire', subtopics:['Gupta Administration','Chandragupta I & II','Science & Art in Gupta Age','Nalanda University','Decline of Guptas'] },
+        { id:'h8', name:'Art & Architecture Ancient', subtopics:['Cave Architecture','Stupa Construction','Temple Architecture','Sculpture Traditions','Painting (Ajanta/Ellora)'] }
+      ]},
+      { id:'hist-medieval', name:'Medieval Indian History', topics:[
+        { id:'hm1', name:'Delhi Sultanate', subtopics:['Slave Dynasty','Khilji Dynasty — Alauddin','Tughlaq Dynasty','Lodi Dynasty','Administration & Economy'] },
+        { id:'hm2', name:'Vijayanagara Empire', subtopics:['Krishna Deva Raya','Administration','Culture & Literature','Decline'] },
+        { id:'hm3', name:'Mughal Empire', subtopics:['Babur & Humayun','Akbar — Administration & Policies','Jahangir & Shahjahan','Aurangzeb','Mughal Art & Culture','Decline of Mughals'] },
+        { id:'hm4', name:'Bhakti & Sufi Movement', subtopics:['Bhakti Saints (Kabir, Mirabai, Tukaram)','Sufi Orders','Impact on Society','Regional Literature'] },
+        { id:'hm5', name:'Maratha Empire', subtopics:['Shivaji — Rise & Administration','Peshwa Period','Anglo-Maratha Wars','Decline'] }
+      ]},
+      { id:'hist-modern', name:'Modern Indian History', topics:[
+        { id:'hmod1', name:'European Colonialism in India', subtopics:['Portuguese Arrival','British East India Company','Battle of Plassey 1757','Battle of Buxar 1764','Subsidiary Alliance & Doctrine of Lapse'] },
+        { id:'hmod2', name:'Economic Impact of British Rule', subtopics:['Drain of Wealth','Deindustrialisation','Land Revenue Systems','Famines','Railway & Communication'] },
+        { id:'hmod3', name:'Social & Religious Reform Movements', subtopics:['Raja Ram Mohan Roy — Brahmo Samaj','Swami Vivekananda — Ramakrishna Mission','Dayananda Saraswati — Arya Samaj','Jyotiba Phule','Dr. Ambedkar'] },
+        { id:'hmod4', name:'Indian National Movement', subtopics:['Formation of INC 1885','Moderates vs Extremists','Partition of Bengal & Swadeshi','Home Rule League','Non-Cooperation Movement 1920','Civil Disobedience Movement 1930','Quit India Movement 1942'] },
+        { id:'hmod5', name:'Gandhian Era', subtopics:['Gandhi — Early Life & South Africa','Satyagraha Philosophy','Salt March','Champaran & Kheda','Khilafat Movement','Role of Women in Freedom Struggle'] },
+        { id:'hmod6', name:'Post-Independence India', subtopics:['Integration of Princely States','First General Elections','Linguistic Reorganisation of States','Green Revolution','Emergency Period 1975-77'] }
+      ]},
+      { id:'hist-world', name:'World History', topics:[
+        { id:'hw1', name:'Industrial Revolution', subtopics:['Origins in Britain','Impact on Society','Spread to Europe & America'] },
+        { id:'hw2', name:'World Wars', subtopics:['Causes of WW-I','Treaty of Versailles','Rise of Fascism & Nazism','WW-II Causes & Outcome','Cold War'] },
+        { id:'hw3', name:'Colonialism & Decolonisation', subtopics:['European Imperialism','Independence Movements','UN Formation','Non-Aligned Movement'] }
+      ]}
+    ]
+  },
+  {
+    id:'geo', name:'Geography', color:'#0f766e', cat:'general',
+    lessons:[
+      { id:'geo-physical', name:'Physical Geography', topics:[
+        { id:'gp1', name:'Geomorphology', subtopics:['Internal & External Forces','Landforms — Mountains, Plateaus, Plains','Earthquakes & Volcanoes','Weathering & Erosion','Karst Topography'] },
+        { id:'gp2', name:'Climatology', subtopics:['Atmosphere Layers','Pressure Belts & Wind Systems','Monsoon Mechanism','Cyclones & Anticyclones','Climate Classification (Koppen)'] },
+        { id:'gp3', name:'Oceanography', subtopics:['Ocean Currents','Tides','Marine Resources','Coral Reefs','Sea Level Changes'] },
+        { id:'gp4', name:'Biogeography', subtopics:['Soil Types & Formation','Natural Vegetation Zones','Biodiversity Hotspots','Deforestation & Conservation'] }
+      ]},
+      { id:'geo-india', name:'Indian Geography', topics:[
+        { id:'gi1', name:'Physical Divisions of India', subtopics:['Himalayas — Structure & Ranges','Northern Plains','Peninsular Plateau','Coastal Plains & Islands','Thar Desert'] },
+        { id:'gi2', name:'River Systems of India', subtopics:['Himalayan Rivers (Ganga, Brahmaputra, Indus)','Peninsular Rivers (Godavari, Krishna, Cauvery)','River Disputes','Interlinking of Rivers'] },
+        { id:'gi3', name:'Indian Agriculture', subtopics:['Cropping Seasons (Kharif, Rabi, Zaid)','Major Crops & Distribution','Irrigation Systems','Green Revolution','Land Reforms'] },
+        { id:'gi4', name:'Minerals & Industries', subtopics:['Iron & Steel Industries','Textile Industries','Coal & Petroleum','Mineral Distribution','SEZs & Industrial Corridors'] },
+        { id:'gi5', name:'Population & Urbanisation', subtopics:['Census Data','Population Growth Trends','Migration Patterns','Urban Planning','Smart Cities'] }
+      ]},
+      { id:'geo-world', name:'World Geography', topics:[
+        { id:'gw1', name:'Continents & Oceans', subtopics:['Major Geographical Features','Strategic Waterways','Mountain Ranges','Deserts of the World'] },
+        { id:'gw2', name:'Economic Geography', subtopics:['Natural Resources Distribution','World Trade Patterns','Energy Resources','Food Security'] }
+      ]}
+    ]
+  },
+  {
+    id:'polity', name:'Polity & Governance', color:'#5b21b6', cat:'general',
+    lessons:[
+      { id:'pol-const', name:'Indian Constitution', topics:[
+        { id:'pc1', name:'Making of the Constitution', subtopics:['Constituent Assembly','Objectives Resolution','Ambedkar\'s Role','Philosophical Foundations'] },
+        { id:'pc2', name:'Preamble', subtopics:['Significance of Preamble','Keywords — Sovereign, Secular, Democratic','42nd Amendment Changes'] },
+        { id:'pc3', name:'Fundamental Rights (Art 12-35)', subtopics:['Right to Equality','Right to Freedom','Right Against Exploitation','Right to Religion','Cultural & Educational Rights','Right to Constitutional Remedies'] },
+        { id:'pc4', name:'Directive Principles (Art 36-51)', subtopics:['Nature & Importance','Socialistic Principles','Gandhian Principles','Liberal-Intellectual Principles','Conflict with Fundamental Rights'] },
+        { id:'pc5', name:'Fundamental Duties', subtopics:['42nd & 86th Amendments','List of 11 Duties','Verma Committee Report'] },
+        { id:'pc6', name:'Amendment Procedure', subtopics:['Types of Amendments','Basic Structure Doctrine','Kesavananda Bharati Case','Important Amendments'] }
+      ]},
+      { id:'pol-struct', name:'Organs of Government', topics:[
+        { id:'ps1', name:'Parliament', subtopics:['Lok Sabha — Composition & Powers','Rajya Sabha — Composition & Powers','Sessions of Parliament','Legislative Procedure','Parliamentary Committees'] },
+        { id:'ps2', name:'President & Vice President', subtopics:['Election Process','Powers — Executive, Legislative, Judicial','Emergency Powers','Constitutional Position'] },
+        { id:'ps3', name:'Prime Minister & Council of Ministers', subtopics:['Formation of Cabinet','PM\'s Powers & Functions','Council of Ministers vs Cabinet','Zero Hour & Question Hour'] },
+        { id:'ps4', name:'Judiciary', subtopics:['Supreme Court — Composition & Powers','High Courts','Judicial Review','PIL & Access to Justice','Recent Judgements'] }
+      ]},
+      { id:'pol-fed', name:'Federalism & Local Govt', topics:[
+        { id:'pf1', name:'Centre-State Relations', subtopics:['Legislative Relations','Administrative Relations','Financial Relations','Inter-State Council','Zonal Councils'] },
+        { id:'pf2', name:'Panchayati Raj (73rd Amendment)', subtopics:['Three-Tier System','Gram Sabha','Powers & Functions','Fifth & Sixth Schedules'] },
+        { id:'pf3', name:'Urban Local Bodies (74th Amendment)', subtopics:['Municipalities','Ward Committees','JNNURM & Smart Cities'] }
+      ]},
+      { id:'pol-bodies', name:'Constitutional & Statutory Bodies', topics:[
+        { id:'pb1', name:'Election Commission', subtopics:['Composition','Powers & Functions','Model Code of Conduct','Electoral Reforms'] },
+        { id:'pb2', name:'CAG', subtopics:['Role & Functions','Audit Types','Accountability to Parliament'] },
+        { id:'pb3', name:'UPSC & SPSCs', subtopics:['Functions','Recruitment Process','Independence'] },
+        { id:'pb4', name:'Other Bodies', subtopics:['NHRC','CBI','CVC','Lokpal & Lokayukta','Finance Commission','Planning Commission vs NITI Aayog'] }
+      ]},
+      { id:'pol-schemes', name:'Governance & Schemes', topics:[
+        { id:'psc1', name:'Government Schemes', subtopics:['MGNREGS','PM-KISAN','Ayushman Bharat','Jan Dhan Yojana','Swachh Bharat','Digital India','Make in India'] },
+        { id:'psc2', name:'RTI Act 2005', subtopics:['Provisions','CIC & SICs','Exemptions','Significance'] },
+        { id:'psc3', name:'E-Governance', subtopics:['Digital Services Delivery','DigiLocker','Aadhaar','UMANG App','CoWIN'] }
+      ]}
+    ]
+  },
+  {
+    id:'econ', name:'Economy', color:'#166534', cat:'general',
+    lessons:[
+      { id:'econ-basics', name:'Basic Economics', topics:[
+        { id:'eb1', name:'National Income & GDP', subtopics:['GDP, GNP, NNP, NI','Methods of Calculation','Real vs Nominal GDP','Per Capita Income'] },
+        { id:'eb2', name:'Planning in India', subtopics:['Five Year Plans','Planning Commission','NITI Aayog','Indicative Planning'] },
+        { id:'eb3', name:'LPG Reforms 1991', subtopics:['Liberalisation','Privatisation','Globalisation','Impact on Indian Economy'] }
+      ]},
+      { id:'econ-agri', name:'Agriculture & Food Security', topics:[
+        { id:'ea1', name:'Agricultural Economy', subtopics:['Land Holdings & Reforms','Green Revolution','White Revolution (Operation Flood)','Agricultural Marketing','MSP & Procurement'] },
+        { id:'ea2', name:'Food Security & PDS', subtopics:['National Food Security Act','PDS — Functioning & Issues','Buffer Stocks','Food Inflation'] }
+      ]},
+      { id:'econ-banking', name:'Banking & Finance', topics:[
+        { id:'ebank1', name:'Reserve Bank of India', subtopics:['Functions & Role','Monetary Policy Committee','Repo & Reverse Repo','CRR & SLR','Inflation Targeting'] },
+        { id:'ebank2', name:'Financial System', subtopics:['Commercial Banks','NBFCs','Capital Market (SEBI)','MUDRA & Financial Inclusion','Digital Banking & UPI'] }
+      ]},
+      { id:'econ-budget', name:'Public Finance & Budget', topics:[
+        { id:'efin1', name:'Union Budget', subtopics:['Budget Process','Revenue & Capital Expenditure','Fiscal Deficit','FRBM Act','GST & Direct Tax'] },
+        { id:'efin2', name:'Poverty & Development', subtopics:['Poverty Lines','SECC Data','Human Development Index','Multidimensional Poverty Index','Government Poverty Schemes'] }
+      ]},
+      { id:'econ-intl', name:'International Trade', topics:[
+        { id:'eit1', name:'Trade Policy', subtopics:['WTO & GATT','Balance of Payments','EXIM Policy','FDI & FPI','Free Trade Agreements'] }
+      ]}
+    ]
+  },
+  {
+    id:'env', name:'Environment & Ecology', color:'#166534', cat:'general',
+    lessons:[
+      { id:'env-eco', name:'Ecology Fundamentals', topics:[
+        { id:'ee1', name:'Ecosystem', subtopics:['Components of Ecosystem','Food Chains & Food Webs','Energy Flow','Ecological Pyramids','Biomes'] },
+        { id:'ee2', name:'Biodiversity', subtopics:['Types of Biodiversity','Biodiversity Hotspots of India','IUCN Categories','Convention on Biological Diversity','Wildlife Protection Act'] },
+        { id:'ee3', name:'Protected Areas', subtopics:['National Parks','Wildlife Sanctuaries','Biosphere Reserves','Tiger Reserves (Project Tiger)','Ramsar Wetlands'] }
+      ]},
+      { id:'env-climate', name:'Climate & Pollution', topics:[
+        { id:'ec1', name:'Climate Change', subtopics:['Greenhouse Effect','Global Warming','UNFCCC & Paris Agreement','India\'s NDCs','IPCC Reports'] },
+        { id:'ec2', name:'Pollution Types', subtopics:['Air Pollution — Sources & Control','Water Pollution','Soil Degradation','Plastic Pollution','E-Waste Management'] },
+        { id:'ec3', name:'Environmental Laws', subtopics:['EPA 1986','Forest Conservation Act','National Green Tribunal','Environmental Impact Assessment','Coastal Regulation Zone'] }
+      ]},
+      { id:'env-disaster', name:'Disaster Management', topics:[
+        { id:'ed1', name:'Types of Disasters', subtopics:['Natural Disasters (Floods, Earthquakes, Cyclones)','Man-Made Disasters','Disaster Risk Reduction (Sendai Framework)','NDMA & NDRF'] },
+        { id:'ed2', name:'Assam Flood Management', subtopics:['Brahmaputra Flooding','Erosion Problem','Embankments','Flood Relief Measures','Flood-Resistant Agriculture'] }
+      ]}
+    ]
+  },
+  {
+    id:'scitech', name:'Science & Technology', color:'#0369a1', cat:'general',
+    lessons:[
+      { id:'st-basic', name:'Basic Science', topics:[
+        { id:'sb1', name:'Physics Basics', subtopics:['Laws of Motion','Optics & Electromagnetism','Nuclear Energy','Space Physics'] },
+        { id:'sb2', name:'Chemistry Basics', subtopics:['Periodic Table','Acids Bases Salts','Polymers & Plastics','Fertilisers & Pesticides'] },
+        { id:'sb3', name:'Biology & Health', subtopics:['Cell Biology','Genetics & Heredity','Human Body Systems','Nutrition & Diseases','Vaccines'] }
+      ]},
+      { id:'st-modern', name:'Modern Technology', topics:[
+        { id:'sm1', name:'Space Technology', subtopics:['ISRO — Missions & Achievements','Chandrayaan Series','Gaganyaan','Remote Sensing & GIS'] },
+        { id:'sm2', name:'IT & Cyber Security', subtopics:['Cybersecurity Basics','IT Act 2000','Artificial Intelligence','Blockchain','Quantum Computing'] },
+        { id:'sm3', name:'Biotechnology', subtopics:['GMO Crops','Stem Cell Research','Gene Editing (CRISPR)','Biofuels','Medical Biotechnology'] },
+        { id:'sm4', name:'Defence Technology', subtopics:['Missile Systems','DRDO Projects','Make in India Defence','Nuclear Doctrine'] }
+      ]}
+    ]
+  },
+  {
+    id:'ir', name:'International Relations', color:'#92400e', cat:'general',
+    lessons:[
+      { id:'ir-india', name:'India\'s Foreign Policy', topics:[
+        { id:'irp1', name:'Neighbourhood Relations', subtopics:['India-Pakistan','India-China','India-Bangladesh','India-Nepal','India-Sri Lanka','Look East Act East Policy'] },
+        { id:'irp2', name:'Major Powers', subtopics:['India-USA','India-Russia','India-Japan','India-EU','BRICS','SCO'] },
+        { id:'irp3', name:'Multilateral Bodies', subtopics:['United Nations — Role & Reform','SAARC & BIMSTEC','G20 & G7','WTO','IMF & World Bank'] }
+      ]}
+    ]
+  },
+  /* ═════ ASSAM & NORTHEAST ═════ */
+  {
+    id:'assam-hist', name:'Assam History & Culture', color:'#9f1239', cat:'assam',
+    lessons:[
+      { id:'ah-ancient', name:'Ancient & Medieval Assam', topics:[
+        { id:'aha1', name:'Ahom Kingdom', subtopics:['Founding by Sukaphaa 1228','Paik System','Ahom Administration','Major Battles (Battle of Saraighat 1671)','Decline of Ahom Kingdom'] },
+        { id:'aha2', name:'Koch Kingdom', subtopics:['Bishwasingha & Naranarayan','Koch Bihar & Koch Hajo','Cultural Contributions','British Relations'] },
+        { id:'aha3', name:'Pre-Ahom Assam', subtopics:['Varman Dynasty','Salasthambha Dynasty','Pala Dynasty','Pragjyotishpur — Ancient Capital'] }
+      ]},
+      { id:'ah-modern', name:'Modern Assam', topics:[
+        { id:'ahm1', name:'British Period in Assam', subtopics:['Yandabo Treaty 1826','British Administration','Tea Industry Establishment','Land Revenue Settlement','Assam Partition 1874'] },
+        { id:'ahm2', name:'Freedom Movement in Assam', subtopics:['Maniram Dewan','Kanaklata Barua','Assam\'s Contribution to INC','Non-Cooperation in Assam','Quit India 1942 in Assam'] },
+        { id:'ahm3', name:'Post-Independence Assam', subtopics:['Language Movement 1960','Assam Accord 1985','Bodoland Movement','NRC & CAA Issues','Inner Line Permit Demand'] }
+      ]},
+      { id:'ah-culture', name:'Assam Culture', topics:[
+        { id:'ahc1', name:'Bihu Festival', subtopics:['Rongali Bihu (Bohag)','Kongali Bihu','Bhogali Bihu','Bihu Dance & Music','Cultural Significance'] },
+        { id:'ahc2', name:'Sattras & Vaishnavism', subtopics:['Srimanta Sankaradeva','Madhavdeva','Borgeet & Ankia Naat','Sattra System','Neo-Vaishnavism'] },
+        { id:'ahc3', name:'Tribal Cultures', subtopics:['Bodo Culture','Mising Culture','Karbi Culture','Dimasa Culture','Rabha & Tiwa Culture'] },
+        { id:'ahc4', name:'Assam Literature & Arts', subtopics:['Assamese Literature History','Folk Literature','Jyoti Chitraban (Film)','Assamese Music','Zikir & Zari Songs'] }
+      ]}
+    ]
+  },
+  {
+    id:'assam-geo', name:'Assam Geography & Environment', color:'#0f766e', cat:'assam',
+    lessons:[
+      { id:'ag-physical', name:'Physical Geography of Assam', topics:[
+        { id:'agp1', name:'Landforms & Drainage', subtopics:['Brahmaputra River System','Barak River Valley','Hills — Karbi Anglong, Dima Hasao','Doars & Char Areas','Assam Floodplains'] },
+        { id:'agp2', name:'Soil & Climate', subtopics:['Alluvial Soil of Brahmaputra Valley','Red Laterite Soil','Assam Climate — Tropical Monsoon','Rainfall Patterns','Flood-prone Zones'] }
+      ]},
+      { id:'ag-ecology', name:'Ecology & Wildlife', topics:[
+        { id:'age1', name:'National Parks & Sanctuaries', subtopics:['Kaziranga National Park (One-horned Rhino)','Manas National Park','Orang National Park','Pobitora Wildlife Sanctuary','Dibru-Saikhowa'] },
+        { id:'age2', name:'Brahmaputra Ecology', subtopics:['Gangetic Dolphin','Hoolock Gibbon','Wetlands of Assam','Deepor Beel Ramsar Site','Biodiversity Corridors'] }
+      ]}
+    ]
+  },
+  {
+    id:'assam-econ', name:'Assam Economy & Development', color:'#166534', cat:'assam',
+    lessons:[
+      { id:'ae-agri', name:'Agriculture & Key Industries', topics:[
+        { id:'aea1', name:'Tea Industry', subtopics:['History of Tea in Assam','Major Tea Growing Districts','Tea Board of India','Labour Issues','Export Statistics'] },
+        { id:'aea2', name:'Oil & Natural Gas', subtopics:['Digboi Oil Field — First in Asia','ONGC & OIL operations','Numaligarh Refinery','Natural Gas Pipeline','Petrochemical Industry'] },
+        { id:'aea3', name:'Silk Industry', subtopics:['Muga Silk — Unique to Assam','Eri & Pat Silk','GI Tags for Assam Silk','Sericulture Board'] },
+        { id:'aea4', name:'Agriculture Crops', subtopics:['Rice Production','Bamboo Industry','Rubber Cultivation','Jute in Lower Assam','Horticulture Crops'] }
+      ]},
+      { id:'ae-govt', name:'Governance & Schemes', topics:[
+        { id:'aeg1', name:'State Governance', subtopics:['Assam Legislative Assembly','Assam High Court','Panchayati Raj in Assam','Urban Local Bodies Assam'] },
+        { id:'aeg2', name:'Assam Budget & Finance', subtopics:['Revenue Sources','Central Transfers','State Own Revenue','Fiscal Deficit Management'] },
+        { id:'aeg3', name:'State Schemes', subtopics:['Orunodoi Scheme','Assam Arogyam','Chief Minister\'s Samagra Gramya Unnayan Yojana','Anundoram Borooah Award','Assam Arogya Nidhi'] }
+      ]}
+    ]
+  },
+  {
+    id:'assam-polity', name:'Assam Polity & Issues', color:'#5b21b6', cat:'assam',
+    lessons:[
+      { id:'ap-issues', name:'Key Political Issues', topics:[
+        { id:'api1', name:'Assam Accord 1985', subtopics:['Background — Assam Agitation','Clause 6 Implementation','All Assam Students Union (AASU)','IMDT Act','Citizenship Issues'] },
+        { id:'api2', name:'NRC & CAA', subtopics:['National Register of Citizens Process','Excluded Persons','Citizenship Amendment Act 2019','Detention Centres','Supreme Court Cases'] },
+        { id:'api3', name:'Bodoland & Tribal Issues', subtopics:['Bodoland Territorial Council','Bodo Peace Accord 2020','Karbi Anglong Autonomous Council','Sixth Schedule Areas','Tribal Rights & Land'] },
+        { id:'api4', name:'AFSPA & Security', subtopics:['Armed Forces Special Powers Act','Insurgency History','Peace Process','Security Forces Operations'] }
+      ]},
+      { id:'ap-ne', name:'Northeast India', topics:[
+        { id:'apne1', name:'NE States Overview', subtopics:['Seven Sisters + Sikkim','DONER Ministry','Act East Policy Impact','NE Industrial Policy'] },
+        { id:'apne2', name:'Border & International Issues', subtopics:['India-China Border (McMahon Line)','India-Myanmar Relations','Bangladesh Border','Look East Policy'] }
+      ]}
+    ]
+  },
+  /* ═════ ESSAY & LANGUAGE ═════ */
+  {
+    id:'essay', name:'Essay Paper', color:'#be123c', cat:'language',
+    lessons:[
+      { id:'ess-technique', name:'Essay Writing Technique', topics:[
+        { id:'et1', name:'Essay Structure', subtopics:['Introduction Writing','Body Paragraphs','Conclusion Techniques','Word Limit Management'] },
+        { id:'et2', name:'Practice Topics', subtopics:['Assam-focused Topics','Governance & Democracy','Environment & Sustainability','Youth & Education','Economy & Development'] }
+      ]}
+    ]
+  },
+  {
+    id:'ethics', name:'Ethics & Integrity (GS4)', color:'#92400e', cat:'general',
+    lessons:[
+      { id:'eth-basics', name:'Ethics Foundations', topics:[
+        { id:'ethb1', name:'Core Concepts', subtopics:['Ethics Definition & Nature','Determinants of Ethics','Dimensions of Ethics','Public vs Private Ethics'] },
+        { id:'ethb2', name:'Moral Thinkers', subtopics:['Gandhi — Satyagraha & Non-violence','Ambedkar — Social Justice','Kautilya — Arthashastra','Western Thinkers (Aristotle, Kant)'] },
+        { id:'ethb3', name:'Civil Service Values', subtopics:['Integrity','Impartiality','Empathy','Probity in Public Life','Accountability & Transparency'] }
+      ]},
+      { id:'eth-case', name:'Case Studies', topics:[
+        { id:'ethc1', name:'Case Study Frameworks', subtopics:['Administrative Dilemmas','Personal Integrity Situations','Whistleblowing','Conflict of Interest','Governance & Ethics'] }
+      ]}
+    ]
+  },
+  /* ═════ CSAT ═════ */
+  {
+    id:'csat-quant', name:'CSAT — Quantitative Aptitude', color:'#44403c', cat:'csat',
+    lessons:[
+      { id:'cq-math', name:'Mathematics', topics:[
+        { id:'cqm1', name:'Number System', subtopics:['Types of Numbers','HCF & LCM','Divisibility Rules','Number Series'] },
+        { id:'cqm2', name:'Percentage & Profit-Loss', subtopics:['Percentage Basics','Profit & Loss','Discount','Simple Interest','Compound Interest'] },
+        { id:'cqm3', name:'Time Speed Distance', subtopics:['Basic Formulae','Relative Speed','Boats & Streams','Trains'] },
+        { id:'cqm4', name:'Data Interpretation', subtopics:['Tables','Bar Graphs','Pie Charts','Line Graphs','Caselets'] }
+      ]},
+      { id:'cq-reasoning', name:'Reasoning & Comprehension', topics:[
+        { id:'cqr1', name:'Logical Reasoning', subtopics:['Syllogisms','Blood Relations','Direction Sense','Coding-Decoding','Arrangement Problems'] },
+        { id:'cqr2', name:'Reading Comprehension', subtopics:['Passage Reading Strategy','Inferential Questions','Vocabulary in Context','Précis Writing'] }
+      ]}
+    ]
+  },
+  /* ═════ OPTIONAL ═════ */
+  {
+    id:'opt-polsci', name:'Optional: Political Science & IR', color:'#6d28d9', cat:'optional',
+    lessons:[
+      { id:'ops-theory', name:'Political Theory', topics:[
+        { id:'opst1', name:'Core Concepts', subtopics:['State & Sovereignty','Power & Authority','Democracy Theories','Justice & Equality','Rights & Duties'] },
+        { id:'opst2', name:'Political Thinkers', subtopics:['Plato & Aristotle','Machiavelli','Hobbes, Locke & Rousseau','Marx & Gramsci','Indian Thinkers — Kautilya, Gandhi, Ambedkar'] }
+      ]},
+      { id:'ops-india', name:'Indian Government & Politics', topics:[
+        { id:'opsi1', name:'Indian Politics', subtopics:['Electoral System','Party System','Coalition Politics','Pressure Groups','Social Movements'] }
+      ]},
+      { id:'ops-ir', name:'International Relations', topics:[
+        { id:'opsir1', name:'IR Theory', subtopics:['Realism','Liberalism','Constructivism','India\'s Foreign Policy Determinants','UN System & Reforms'] }
+      ]}
+    ]
+  }
+];
+
+/* ══════════════════════════════════════════
+   OFF-SESSION ACTIVITY DEFINITIONS
+══════════════════════════════════════════ */
+const OFF_TYPES = {
+  gym:{label:'Gym / Exercise', icon:'🏋️', color:'#92400e', atClass:'at-gym'},
+  sleep:{label:'Sleep', icon:'😴', color:'#1e1b4b', atClass:'at-sleep'},
+  lunch:{label:'Lunch', icon:'🍱', color:'#065f46', atClass:'at-meal'},
+  dinner:{label:'Dinner', icon:'🍽️', color:'#065f46', atClass:'at-meal'},
+  breakfast:{label:'Breakfast', icon:'🥞', color:'#065f46', atClass:'at-meal'},
+  office:{label:'Office / Work', icon:'🏢', color:'#9a3412', atClass:'at-office'},
+  break:{label:'Break', icon:'☕', color:'#475569', atClass:'at-break'},
+  travel:{label:'Travel', icon:'🚌', color:'#475569', atClass:'at-break'},
+  family:{label:'Family Time', icon:'👨‍👩‍👧', color:'#7c3aed', atClass:'at-cls'},
+  entertainment:{label:'Entertainment', icon:'📺', color:'#475569', atClass:'at-break'},
+  prayer:{label:'Prayer / Meditation', icon:'🙏', color:'#0f766e', atClass:'at-rev'},
+  other:{label:'Other', icon:'📌', color:'#64748b', atClass:'at-other'}
+};
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+const ls = (k,d) => { try { const v=localStorage.getItem(k); return v!==null?JSON.parse(v):d; } catch { return d; }};
+const ss = (k,v) => { try { localStorage.setItem(k,JSON.stringify(v)); } catch {} };
+
+let syllabus = ls('apsc4_syl', SYLLABUS_DATA.map(s => ({
+  ...s,
+  lessons: s.lessons.map(l => ({
+    ...l,
+    topics: l.topics.map(t => ({
+      ...t,
+      done: false,
+      subtopics: (t.subtopics||[]).map(st => ({name:st, done:false}))
+    }))
+  }))
+})));
+let sessions  = ls('apsc4_sessions',  []);
+let offSess   = ls('apsc4_offsess',   []);
+let todos     = ls('apsc4_todos',     []);
+let news      = ls('apsc4_news',      []);
+
+let tdFilter  = 'all';
+let npFilter  = '';
+let sylCat    = 'all';
+let sylQ      = '';
+let timerSecs = 0, timerRunning=false, timerPaused=false, timerIv=null;
+let charts    = {};
+
+function save() {
+  ss('apsc4_syl',     syllabus);
+  ss('apsc4_sessions',sessions);
+  ss('apsc4_offsess', offSess);
+  ss('apsc4_todos',   todos);
+  ss('apsc4_news',    news);
+}
+
+/* ══ HELPERS ══ */
+const fmtDur = m => m>=60 ? `${Math.floor(m/60)}h ${m%60}m` : `${m}m`;
+const fmtH   = m => `${(m/60).toFixed(1)}h`;
+const actLabel = a => ({reading:'📖 Reading',revision:'🔁 Revision','online-class':'💻 Online Class',practice:'✏️ Practice',newspaper:'📰 Newspaper',test:'📝 Mock Test'})[a]||a;
+const actClass = a => ({reading:'at-read',revision:'at-rev','online-class':'at-cls',practice:'at-prac',newspaper:'at-news',test:'at-test'})[a]||'at-read';
+function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+const PM = {
+  dash:    {title:'My Dashboard',             sub:"Today's overview"},
+  daily:   {title:'Daily View',               sub:'Your full day at a glance'},
+  timer:   {title:'Study Timer',              sub:'Track your focused study time'},
+  analytics:{title:'Analytics',              sub:'Hours, patterns & progress'},
+  syllabus:{title:'Full Syllabus',            sub:'APSC — Subject › Lesson › Topic › Subtopic'},
+  newspaper:{title:'Newspaper Analysis',      sub:'Daily current affairs log'},
+  todo:    {title:'Study Plan',               sub:'Tasks & priorities'},
+  log:     {title:'Session Log',              sub:'All study sessions'},
+  offlog:  {title:'Off-Session Log',          sub:'Gym, meals, sleep, office & more'},
+  add:     {title:'Add Entry',                sub:'Log study or off-session manually'},
+};
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+name)?.classList.add('active');
+  const order={dash:0,daily:1,timer:2,analytics:3,syllabus:4,newspaper:5,todo:6,log:7,offlog:8,add:9};
+  document.querySelectorAll('.ni')[order[name]]?.classList.add('active');
+  const m = PM[name]||{};
+  document.getElementById('page-title').textContent = m.title||name;
+  document.getElementById('page-sub').textContent   = m.sub||'';
+  if(name==='dash')      renderDash();
+  if(name==='daily')     { setDailyViewToday(); }
+  if(name==='analytics') renderAnalytics();
+  if(name==='syllabus')  renderSyllabus();
+  if(name==='newspaper') renderNews();
+  if(name==='todo')      { populateTodoDropdown(); renderTodo(); }
+  if(name==='log')       { populateLogDropdown(); renderLog(); }
+  if(name==='offlog')    renderOffLog();
+  if(name==='add'||name==='timer') populateTimerDropdowns();
+}
+
+/* ══ SUBJECT DROPDOWNS ══ */
+function allSubjOpts(prefix='') {
+  return syllabus.map(s=>`<option value="${s.id}">${prefix}${s.name}</option>`).join('');
+}
+function populateTimerDropdowns() {
+  ['a-subj','t-subj'].forEach(id=>{
+    const el=document.getElementById(id); if(!el)return;
+    el.innerHTML=allSubjOpts(); 
+    if(id==='t-subj') timerSubjChange();
+    if(id==='a-subj') addSubjChange();
+  });
+}
+function populateLogDropdown() {
+  const el=document.getElementById('lf-subj'); if(!el)return;
+  el.innerHTML='<option value="">All Subjects</option>'+allSubjOpts();
+}
+function populateTodoDropdown() {
+  const el=document.getElementById('td-subj'); if(!el)return;
+  el.innerHTML='<option value="">— General —</option>'+allSubjOpts();
+}
+
+function getSubjLessons(subjId) {
+  return syllabus.find(s=>s.id===subjId)?.lessons||[];
+}
+function getLessonTopics(subjId, lessonId) {
+  return syllabus.find(s=>s.id===subjId)?.lessons.find(l=>l.id===lessonId)?.topics||[];
+}
+
+function timerSubjChange() {
+  const subjId = document.getElementById('t-subj')?.value;
+  const lessons = getSubjLessons(subjId);
+  const lSel = document.getElementById('t-lesson');
+  if(!lSel)return;
+  lSel.innerHTML = lessons.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+  timerLessonChange();
+}
+function timerLessonChange() {
+  const subjId = document.getElementById('t-subj')?.value;
+  const lessonId = document.getElementById('t-lesson')?.value;
+  const topics = getLessonTopics(subjId,lessonId);
+  const tSel = document.getElementById('t-topic-sel');
+  if(!tSel)return;
+  tSel.innerHTML = topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+}
+document.addEventListener('change', e => {
+  if(e.target.id==='t-lesson') timerLessonChange();
+  if(e.target.id==='a-lesson') addLessonChange();
+});
+
+function addSubjChange() {
+  const subjId = document.getElementById('a-subj')?.value;
+  const lessons = getSubjLessons(subjId);
+  const lSel = document.getElementById('a-lesson');
+  if(!lSel)return;
+  lSel.innerHTML = lessons.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+  addLessonChange();
+}
+function addLessonChange() {
+  const subjId = document.getElementById('a-subj')?.value;
+  const lessonId = document.getElementById('a-lesson')?.value;
+  const topics = getLessonTopics(subjId,lessonId);
+  const tSel = document.getElementById('a-topic-sel');
+  if(!tSel)return;
+  tSel.innerHTML = topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+}
+
+/* ══════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════ */
+function renderDash() {
+  const today = new Date().toISOString().slice(0,10);
+  const tMins = sessions.filter(s=>s.date===today).reduce((a,s)=>a+s.duration,0);
+  document.getElementById('d-today').textContent = fmtDur(tMins);
+  const w7 = new Date(Date.now()-7*86400000).toISOString().slice(0,10);
+  const wMins = sessions.filter(s=>s.date>=w7).reduce((a,s)=>a+s.duration,0);
+  document.getElementById('d-week').textContent = fmtDur(wMins);
+
+  const allT = syllabus.flatMap(s=>s.lessons.flatMap(l=>l.topics));
+  const doneT = allT.filter(t=>t.done).length;
+  document.getElementById('d-topics').textContent = allT.length?Math.round(doneT/allT.length*100)+'%':'0%';
+  document.getElementById('d-sess').textContent = sessions.length;
+
+  let streak=0; let d=new Date();
+  while(sessions.some(s=>s.date===d.toISOString().slice(0,10))){streak++;d=new Date(d-86400000);}
+  document.getElementById('d-streak').textContent = streak;
+
+  // subject progress
+  document.getElementById('dash-subj').innerHTML = syllabus.slice(0,7).map(s=>{
+    const tot=s.lessons.flatMap(l=>l.topics).length||1;
+    const done=s.lessons.flatMap(l=>l.topics).filter(t=>t.done).length;
+    const pct=Math.round(done/tot*100);
+    return `<div class="pb-row">
+      <div class="pb-meta"><span class="pb-nm" style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${s.color};flex-shrink:0;display:inline-block"></span>${s.name}</span><span class="pb-pct">${pct}%</span></div>
+      <div class="pb-track"><div class="pb-fill" style="width:${pct}%;background:${s.color}"></div></div>
+    </div>`;
+  }).join('');
+
+  // today sessions
+  const tSess = sessions.filter(s=>s.date===today).slice().reverse();
+  const todayEl = document.getElementById('dash-today');
+  if(!tSess.length){todayEl.innerHTML='<div class="empty">No sessions today</div>';}
+  else todayEl.innerHTML = tSess.map(s=>miniSessRow(s)).join('');
+
+  // weekly summary
+  const wSess = sessions.filter(s=>s.date>=w7).slice().reverse().slice(0,10);
+  const weekEl = document.getElementById('dash-week');
+  if(!wSess.length){weekEl.innerHTML='<div class="empty">No sessions this week</div>';}
+  else weekEl.innerHTML = wSess.map(s=>miniSessRow(s,true)).join('');
+
+  // todos
+  const pen = todos.filter(t=>!t.done).slice(0,5);
+  const tdEl = document.getElementById('dash-todo');
+  if(!pen.length){tdEl.innerHTML='<div class="empty">No pending tasks</div>';}
+  else tdEl.innerHTML = pen.map(t=>`<div class="td-row p${t.pri}">
+    <div class="td-body"><div class="td-title">${t.title}</div><div class="td-meta">${t.subject||''} ${t.due?'· Due: '+t.due:''}</div></div>
+    <span class="badge b${t.pri}">${t.pri==='h'?'High':t.pri==='m'?'Med':'Low'}</span>
+  </div>`).join('');
+
+  renderHeatmap(); renderDashCharts();
+}
+
+function miniSessRow(s, showDate=false) {
+  const subj = syllabus.find(x=>x.id===s.subjId)||{name:'Unknown',color:'#aaa'};
+  return `<div class="sess-row">
+    <div class="sess-dot" style="background:${subj.color}"></div>
+    <div class="sess-body">
+      <div class="sess-title">${subj.name}${s.topicName?' — '+s.topicName:''}</div>
+      <div class="sess-meta">${showDate?s.date+' · ':''}<span class="at ${actClass(s.activity)}">${actLabel(s.activity)}</span>${s.subtopic?' · '+s.subtopic:''}</div>
+    </div>
+    <div class="sess-dur">${fmtDur(s.duration)}</div>
+  </div>`;
+}
+
+function renderHeatmap(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  const days=new Date(y,m+1,0).getDate();
+  document.getElementById('hm-lbl').textContent=now.toLocaleString('default',{month:'long',year:'numeric'});
+  const map={};
+  sessions.forEach(s=>{if(s.date?.startsWith(`${y}-${String(m+1).padStart(2,'0')}`))map[s.date]=(map[s.date]||0)+s.duration;});
+  let h='';
+  for(let dd=1;dd<=days;dd++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(dd).padStart(2,'0')}`;
+    const mins=map[ds]||0,lvl=mins===0?0:mins<30?1:mins<90?2:mins<180?3:4;
+    h+=`<div class="hmc hm${lvl}" title="${ds}: ${fmtDur(mins)}"></div>`;
+  }
+  document.getElementById('heatmap').innerHTML=h;
+}
+
+function renderDashCharts(){
+  const last14=Array.from({length:14},(_,i)=>{const d=new Date(Date.now()-(13-i)*86400000);return d.toISOString().slice(0,10);});
+  const data14=last14.map(d=>parseFloat((sessions.filter(s=>s.date===d).reduce((a,s)=>a+s.duration,0)/60).toFixed(1)));
+  const lbl14=last14.map(d=>{const[,mo,dd]=d.split('-');return `${dd}/${mo}`;});
+  destroyChart('dashline');
+  charts['dashline']=new Chart(document.getElementById('c-dashline'),{
+    type:'line',data:{labels:lbl14,datasets:[{label:'Hours',data:data14,borderColor:'#1e40af',backgroundColor:'rgba(30,64,175,.08)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#1e40af',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#78716c',maxRotation:45,font:{size:10}}},y:{ticks:{color:'#78716c',font:{size:10}},grid:{color:'#ede8dc'},beginAtZero:true}}}
+  });
+  const actMap={};sessions.forEach(s=>{actMap[s.activity]=(actMap[s.activity]||0)+s.duration;});
+  const actC={reading:'#1e40af',revision:'#166534','online-class':'#5b21b6',practice:'#92400e',newspaper:'#be123c',test:'#0369a1'};
+  const aKeys=Object.keys(actMap);
+  destroyChart('dashact');
+  if(aKeys.length){
+    charts['dashact']=new Chart(document.getElementById('c-dashact'),{
+      type:'doughnut',data:{labels:aKeys.map(k=>actLabel(k)),datasets:[{data:Object.values(actMap),backgroundColor:aKeys.map(k=>actC[k]||'#aaa'),borderWidth:2,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{color:'#44403c',boxWidth:10,font:{size:10}}}}}
+    });
+  }
+}
+
+/* ══════════════════════════════════════════
+   DAILY VIEW
+══════════════════════════════════════════ */
+function setDailyViewToday(){
+  document.getElementById('dv-date').value=new Date().toISOString().slice(0,10);
+  renderDailyView();
+}
+function moveDailyView(dir){
+  const d=new Date(document.getElementById('dv-date').value||new Date());
+  d.setDate(d.getDate()+dir);
+  document.getElementById('dv-date').value=d.toISOString().slice(0,10);
+  renderDailyView();
+}
+function renderDailyView(){
+  const date=document.getElementById('dv-date').value;
+  if(!date)return;
+  const dSess=sessions.filter(s=>s.date===date);
+  const dOff=offSess.filter(s=>s.date===date);
+  const totalStudy=dSess.reduce((a,s)=>a+s.duration,0);
+  document.getElementById('dv-study-total').textContent=`📚 Study: ${fmtDur(totalStudy)}`;
+
+  // Build timeline
+  const all=[
+    ...dSess.map(s=>({...s,kind:'study',timeVal:s.time||'00:00'})),
+    ...dOff.map(s=>({...s,kind:'off',timeVal:s.time||'00:00'}))
+  ].sort((a,b)=>a.timeVal.localeCompare(b.timeVal));
+
+  const tlEl=document.getElementById('dv-timeline');
+  if(!all.length){tlEl.innerHTML='<div class="empty">No activities logged for this day</div>';}
+  else tlEl.innerHTML=all.map(item=>{
+    if(item.kind==='study'){
+      const subj=syllabus.find(x=>x.id===item.subjId)||{name:'Unknown',color:'#aaa'};
+      return `<div class="timeline-item">
+        <div class="tl-time">${item.time||'?'}</div>
+        <div class="tl-dot" style="background:${subj.color}">📖</div>
+        <div class="tl-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div><div class="tl-title">${subj.name}</div>
+            <div class="tl-sub">${item.topicName||item.lessonName||'General'} ${item.subtopic?'· '+item.subtopic:''}</div>
+            <div style="margin-top:3px"><span class="at ${actClass(item.activity)}">${actLabel(item.activity)}</span></div></div>
+            <div class="tl-dur">${fmtDur(item.duration)}</div>
+          </div>
+        </div>
+      </div>`;
+    } else {
+      const ot=OFF_TYPES[item.type]||OFF_TYPES.other;
+      return `<div class="timeline-item">
+        <div class="tl-time">${item.time||'?'}</div>
+        <div class="tl-dot" style="background:${ot.color}">${ot.icon}</div>
+        <div class="tl-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div class="tl-title">${ot.label}</div>${item.notes?`<div class="tl-sub">${item.notes}</div>`:''}</div>
+            <div class="tl-dur">${fmtDur(item.duration)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+  }).join('');
+
+  // Study list
+  const slEl=document.getElementById('dv-study-list');
+  if(!dSess.length)slEl.innerHTML='<div class="empty">No study sessions</div>';
+  else slEl.innerHTML=dSess.map(s=>miniSessRow(s)).join('');
+
+  // Off list
+  const olEl=document.getElementById('dv-off-list');
+  if(!dOff.length)olEl.innerHTML='<div class="empty">No off-session activities</div>';
+  else olEl.innerHTML=dOff.map(s=>{
+    const ot=OFF_TYPES[s.type]||OFF_TYPES.other;
+    return `<div class="off-row"><div class="off-icon">${ot.icon}</div>
+      <div class="off-body"><div class="off-title">${ot.label}</div><div class="off-meta">${s.time||''} ${s.notes?'· '+s.notes:''}</div></div>
+      <div class="off-dur">${fmtDur(s.duration)}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ══════════════════════════════════════════
+   TIMER
+══════════════════════════════════════════ */
+function updateTimerDisplay(){
+  const h=Math.floor(timerSecs/3600),m=Math.floor((timerSecs%3600)/60),s=timerSecs%60;
+  document.getElementById('t-disp').textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function tmrStart(){
+  if(timerRunning)return;
+  timerRunning=true;timerPaused=false;
+  const subjId=document.getElementById('t-subj')?.value;
+  const subj=syllabus.find(s=>s.id===subjId);
+  document.getElementById('t-status').textContent='Studying: '+(subj?.name||'...');
+  document.getElementById('tb-start').style.display='none';
+  document.getElementById('tb-pause').style.display='';
+  document.getElementById('tb-save').style.display='';
+  document.getElementById('tb-reset').style.display='';
+  timerIv=setInterval(()=>{timerSecs++;updateTimerDisplay();},1000);
+}
+function tmrPause(){
+  if(!timerRunning||timerPaused)return;
+  clearInterval(timerIv);timerPaused=true;
+  document.getElementById('tb-pause').innerHTML='<i class="ti ti-player-play"></i> Resume';
+  document.getElementById('tb-pause').onclick=tmrResume;
+}
+function tmrResume(){
+  timerPaused=false;
+  document.getElementById('tb-pause').innerHTML='<i class="ti ti-player-pause"></i> Pause';
+  document.getElementById('tb-pause').onclick=tmrPause;
+  timerIv=setInterval(()=>{timerSecs++;updateTimerDisplay();},1000);
+}
+function tmrReset(){
+  clearInterval(timerIv);timerSecs=0;timerRunning=false;timerPaused=false;updateTimerDisplay();
+  document.getElementById('tb-start').style.display='';
+  document.getElementById('tb-pause').style.display='none';
+  document.getElementById('tb-save').style.display='none';
+  document.getElementById('tb-reset').style.display='none';
+  document.getElementById('tb-pause').innerHTML='<i class="ti ti-player-pause"></i> Pause';
+  document.getElementById('tb-pause').onclick=tmrPause;
+  document.getElementById('t-status').textContent='Ready to study';
+}
+function tmrSave(){
+  if(timerSecs<5){document.getElementById('t-fb').textContent='Study a bit more!';return;}
+  clearInterval(timerIv);
+  const dur=Math.max(1,Math.round(timerSecs/60));
+  const subjId=document.getElementById('t-subj')?.value;
+  const lessonId=document.getElementById('t-lesson')?.value;
+  const topicId=document.getElementById('t-topic-sel')?.value;
+  const subj=syllabus.find(s=>s.id===subjId);
+  const lesson=subj?.lessons.find(l=>l.id===lessonId);
+  const topic=lesson?.topics.find(t=>t.id===topicId);
+  sessions.push({id:'s'+Date.now(),subjId,lessonId,topicId,
+    lessonName:lesson?.name||'',topicName:topic?.name||'',
+    subtopic:document.getElementById('t-subtopic')?.value.trim()||'',
+    activity:document.getElementById('t-act')?.value||'reading',
+    date:new Date().toISOString().slice(0,10),time:new Date().toTimeString().slice(0,5),
+    duration:dur,mood:'',notes:''});
+  save();
+  document.getElementById('t-fb').textContent=`Saved! ${fmtDur(dur)} logged.`;
+  document.getElementById('t-subtopic').value='';
+  tmrReset();
+  setTimeout(()=>document.getElementById('t-fb').textContent='',3000);
+}
+
+/* ══════════════════════════════════════════
+   ANALYTICS
+══════════════════════════════════════════ */
+function renderAnalytics(){
+  const total=sessions.reduce((a,s)=>a+s.duration,0);
+  document.getElementById('an-total').textContent=fmtH(total);
+  const now=new Date();
+  const ms=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const mMin=sessions.filter(s=>s.date?.startsWith(ms)).reduce((a,s)=>a+s.duration,0);
+  document.getElementById('an-month').textContent=fmtH(mMin);
+  const uniq=new Set(sessions.map(s=>s.date)).size||1;
+  document.getElementById('an-avg').textContent=`${(total/uniq/60).toFixed(1)}h`;
+
+  const last30=Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-(29-i)*86400000);return d.toISOString().slice(0,10);});
+  destroyChart('d30');
+  charts['d30']=new Chart(document.getElementById('c-d30'),{
+    type:'bar',data:{labels:last30.map(d=>{const[,m,dd]=d.split('-');return `${dd}/${m}`;}),datasets:[{data:last30.map(d=>parseFloat((sessions.filter(s=>s.date===d).reduce((a,s)=>a+s.duration,0)/60).toFixed(1))),backgroundColor:'#1e40af',borderRadius:3}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#78716c',maxRotation:60,font:{size:9},autoSkip:true,maxTicksLimit:12}},y:{ticks:{color:'#78716c',font:{size:10}},grid:{color:'#f5f0e8'},beginAtZero:true}}}
+  });
+  const sm={};sessions.forEach(s=>{sm[s.subjId]=(sm[s.subjId]||0)+s.duration;});
+  destroyChart('csubj');
+  if(Object.keys(sm).length){
+    charts['csubj']=new Chart(document.getElementById('c-subj'),{
+      type:'doughnut',data:{labels:Object.keys(sm).map(id=>syllabus.find(s=>s.id===id)?.name||'Unknown'),datasets:[{data:Object.values(sm),backgroundColor:Object.keys(sm).map(id=>syllabus.find(s=>s.id===id)?.color||'#aaa'),borderWidth:2,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:'#44403c',boxWidth:10,font:{size:10}}}}}
+    });
+  }
+  const months6=Array.from({length:6},(_,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-5+i,1);return{k:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,l:d.toLocaleString('default',{month:'short'})};});
+  destroyChart('cmonth');
+  charts['cmonth']=new Chart(document.getElementById('c-month'),{
+    type:'bar',data:{labels:months6.map(m=>m.l),datasets:[{data:months6.map(m=>parseFloat((sessions.filter(s=>s.date?.startsWith(m.k)).reduce((a,s)=>a+s.duration,0)/60).toFixed(1))),backgroundColor:'#166534',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#78716c'}},y:{ticks:{color:'#78716c'},grid:{color:'#f5f0e8'},beginAtZero:true}}}
+  });
+  const actMap2={};sessions.forEach(s=>{actMap2[s.activity]=(actMap2[s.activity]||0)+s.duration;});
+  const actC={reading:'#1e40af',revision:'#166534','online-class':'#5b21b6',practice:'#92400e',newspaper:'#be123c',test:'#0369a1'};
+  destroyChart('cacts');
+  if(Object.keys(actMap2).length){
+    charts['cacts']=new Chart(document.getElementById('c-acts'),{
+      type:'doughnut',data:{labels:Object.keys(actMap2).map(k=>actLabel(k)),datasets:[{data:Object.values(actMap2),backgroundColor:Object.keys(actMap2).map(k=>actC[k]||'#aaa'),borderWidth:2,borderColor:'#fff'}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:'#44403c',boxWidth:10,font:{size:10}}}}}
+    });
+  }
+  const hourly=Array(24).fill(0);
+  sessions.forEach(s=>{if(s.time){const h=parseInt(s.time);if(!isNaN(h))hourly[h]+=s.duration;}});
+  destroyChart('chourly');
+  charts['chourly']=new Chart(document.getElementById('c-hourly'),{
+    type:'bar',data:{labels:Array.from({length:24},(_,i)=>`${i}h`),datasets:[{data:hourly,backgroundColor:'#92400e',borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#78716c',maxRotation:0,font:{size:9}}},y:{ticks:{color:'#78716c'},grid:{color:'#f5f0e8'},beginAtZero:true}}}
+  });
+}
+
+/* ══════════════════════════════════════════
+   SYLLABUS
+══════════════════════════════════════════ */
+function sylFilter(cat,el){
+  sylCat=cat;
+  document.querySelectorAll('#syl-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');renderSyllabus();
+}
+function sylSearch(){
+  sylQ=document.getElementById('syl-search')?.value?.toLowerCase()||'';
+  renderSyllabus();
+}
+function renderSyllabus(){
+  let data=syllabus;
+  if(sylCat!=='all') data=data.filter(s=>s.cat===sylCat);
+  if(sylQ) data=data.filter(s=>s.name.toLowerCase().includes(sylQ)||s.lessons.some(l=>l.name.toLowerCase().includes(sylQ)||l.topics.some(t=>t.name.toLowerCase().includes(sylQ))));
+
+  const allTopics=data.flatMap(s=>s.lessons.flatMap(l=>l.topics));
+  const allSt=data.flatMap(s=>s.lessons.flatMap(l=>l.topics.flatMap(t=>t.subtopics)));
+  const doneT=allTopics.filter(t=>t.done).length;
+  const doneSt=allSt.filter(s=>s.done).length;
+  document.getElementById('syl-stats').textContent=`${doneT}/${allTopics.length} topics · ${doneSt}/${allSt.length} subtopics done`;
+
+  document.getElementById('syl-list').innerHTML = data.map(s=>{
+    const allT2=s.lessons.flatMap(l=>l.topics);
+    const tot=allT2.length||1,done=allT2.filter(t=>t.done).length;
+    const pct=Math.round(done/tot*100);
+    return `<div class="subj-card">
+      <div class="subj-header" onclick="toggleSubj('${s.id}',this)">
+        <div class="subj-dot" style="background:${s.color}"></div>
+        <div class="subj-name">${s.name}</div>
+        <div class="subj-prog">${done}/${tot} topics · ${pct}%</div>
+        <div style="width:80px;background:var(--warm2);height:4px;border-radius:2px;overflow:hidden;margin:0 8px"><div style="height:100%;width:${pct}%;background:${s.color};border-radius:2px"></div></div>
+        <i class="ti ti-chevron-right subj-chevron"></i>
+      </div>
+      <div class="subj-body">
+        ${s.lessons.map(l=>{
+          const lDone=l.topics.filter(t=>t.done).length;
+          return `<div class="lesson-item">
+            <div class="lesson-header" onclick="toggleLesson('${s.id}','${l.id}',this)">
+              <i class="ti ti-book-2" style="font-size:12px;color:var(--ink3)"></i>
+              <span class="lesson-name">${l.name}</span>
+              <span class="lesson-count">${lDone}/${l.topics.length}</span>
+              <i class="ti ti-chevron-right lesson-chev"></i>
+            </div>
+            <div class="lesson-body">
+              ${l.topics.map(t=>`
+                <div class="topic-row${t.done?' done':''}" onclick="toggleTopic('${s.id}','${l.id}','${t.id}',event)">
+                  <div class="topic-cb2">${t.done?'✓':''}</div>
+                  <div class="topic-nm2">${t.name}</div>
+                  <button class="btn btn-out btn-sm" style="padding:2px 8px;font-size:9px" onclick="event.stopPropagation();toggleSubtopics('${s.id}','${l.id}','${t.id}')">
+                    ${t.subtopics.filter(st=>st.done).length}/${t.subtopics.length} sub
+                  </button>
+                  <button onclick="event.stopPropagation();deleteTopicBtn('${s.id}','${l.id}','${t.id}')" style="background:none;border:none;cursor:pointer;color:var(--ink4);font-size:11px;padding:0 3px">✕</button>
+                </div>
+                <div class="subtopic-list" id="st-${s.id}-${l.id}-${t.id}" style="display:none">
+                  ${t.subtopics.map((st,si)=>`
+                    <div class="subtopic-row${st.done?' done':''}" onclick="toggleSubtopic('${s.id}','${l.id}','${t.id}',${si})">
+                      <div class="stcb">${st.done?'✓':''}</div>
+                      <div class="stnm">${st.name}</div>
+                    </div>`).join('')}
+                  <div style="display:flex;gap:6px;margin-top:6px">
+                    <input type="text" placeholder="Add subtopic..." style="font-size:11px;padding:4px 8px" id="st-inp-${s.id}-${l.id}-${t.id}"/>
+                    <button class="btn btn-out btn-sm" style="padding:3px 8px;font-size:10px" onclick="addSubtopic('${s.id}','${l.id}','${t.id}')">+</button>
+                  </div>
+                </div>`).join('')}
+              <div style="display:flex;gap:6px;margin-top:8px;padding:0 6px">
+                <input type="text" placeholder="Add topic to ${l.name}..." style="font-size:11px;padding:5px 9px" id="tp-inp-${s.id}-${l.id}"/>
+                <button class="btn btn-out btn-sm" style="padding:4px 10px;font-size:10px" onclick="addTopicToLesson('${s.id}','${l.id}')">+ Topic</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleSubj(id,el){el.classList.toggle('open');}
+function toggleLesson(sid,lid,el){el.classList.toggle('open');}
+function toggleSubtopics(sid,lid,tid){
+  const el=document.getElementById(`st-${sid}-${lid}-${tid}`);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+}
+function toggleTopic(sid,lid,tid,e){
+  if(e?.target?.tagName==='BUTTON'||e?.target?.tagName==='INPUT')return;
+  const s=syllabus.find(x=>x.id===sid);if(!s)return;
+  const l=s.lessons.find(x=>x.id===lid);if(!l)return;
+  const t=l.topics.find(x=>x.id===tid);if(!t)return;
+  t.done=!t.done;save();renderSyllabus();
+}
+function toggleSubtopic(sid,lid,tid,si){
+  const s=syllabus.find(x=>x.id===sid);if(!s)return;
+  const l=s.lessons.find(x=>x.id===lid);if(!l)return;
+  const t=l.topics.find(x=>x.id===tid);if(!t||!t.subtopics[si])return;
+  t.subtopics[si].done=!t.subtopics[si].done;save();renderSyllabus();
+}
+function addSubtopic(sid,lid,tid){
+  const inp=document.getElementById(`st-inp-${sid}-${lid}-${tid}`);
+  const name=inp?.value.trim();if(!name)return;
+  const s=syllabus.find(x=>x.id===sid);
+  const l=s?.lessons.find(x=>x.id===lid);
+  const t=l?.topics.find(x=>x.id===tid);
+  if(t){t.subtopics.push({name,done:false});save();renderSyllabus();}
+}
+function addTopicToLesson(sid,lid){
+  const inp=document.getElementById(`tp-inp-${sid}-${lid}`);
+  const name=inp?.value.trim();if(!name)return;
+  const s=syllabus.find(x=>x.id===sid);
+  const l=s?.lessons.find(x=>x.id===lid);
+  if(l){l.topics.push({id:'t'+Date.now(),name,done:false,subtopics:[]});save();renderSyllabus();}
+}
+function deleteTopicBtn(sid,lid,tid){
+  const s=syllabus.find(x=>x.id===sid);
+  const l=s?.lessons.find(x=>x.id===lid);
+  if(l)l.topics=l.topics.filter(x=>x.id!==tid);save();renderSyllabus();
+}
+
+function addCustomSubject(){document.getElementById('syl-add-form').style.display='block';}
+function cancelAddSubject(){document.getElementById('syl-add-form').style.display='none';}
+function saveCustomSubject(){
+  const name=document.getElementById('csubj-name')?.value.trim();if(!name)return;
+  const cat=document.getElementById('csubj-cat')?.value||'general';
+  const colors=['#1e40af','#0f766e','#5b21b6','#166534','#9f1239','#92400e','#0369a1'];
+  const color=colors[syllabus.length%colors.length];
+  syllabus.push({id:'custom_'+Date.now(),name,color,cat,lessons:[{id:'lesson1',name:'General',topics:[]}]});
+  save();cancelAddSubject();renderSyllabus();
+  document.getElementById('csubj-name').value='';
+}
+
+/* ══════════════════════════════════════════
+   NEWSPAPER
+══════════════════════════════════════════ */
+function renderNews(){
+  let list=[...news].reverse();
+  if(npFilter)list=list.filter(n=>n.category===npFilter);
+  document.getElementById('np-cnt').textContent=`(${list.length})`;
+  const el=document.getElementById('np-list');
+  if(!list.length){el.innerHTML='<div class="empty">No entries yet</div>';return;}
+  el.innerHTML=list.map(n=>`<div class="news-row">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+      <div class="news-hl">${n.headline}</div>
+      <div style="font-size:10px;color:var(--ink3);white-space:nowrap">${n.date}</div>
+    </div>
+    <div style="margin-top:4px;display:flex;align-items:center;gap:6px">
+      <span class="at at-news" style="font-size:9px">${n.category}</span>
+      ${n.source?`<span style="font-size:10px;color:var(--ink3)">${n.source}</span>`:''}
+    </div>
+    ${n.notes?`<div class="news-notes">${n.notes}</div>`:''}
+    <div style="margin-top:5px"><span onclick="deleteNews('${n.id}')" style="font-size:10px;color:var(--red);cursor:pointer">delete</span></div>
+  </div>`).join('');
+}
+function filterNews(cat,el){
+  npFilter=cat;
+  document.querySelectorAll('#np-tabs .tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');renderNews();
+}
+function addNews(){
+  const hl=document.getElementById('np-hl')?.value.trim();if(!hl)return;
+  news.push({id:'n'+Date.now(),date:document.getElementById('np-date')?.value||new Date().toISOString().slice(0,10),
+    headline:hl,category:document.getElementById('np-cat')?.value||'',
+    notes:document.getElementById('np-notes')?.value.trim()||'',source:document.getElementById('np-src')?.value||''});
+  save();
+  ['np-hl','np-notes'].forEach(id=>{ const el=document.getElementById(id);if(el)el.value=''; });
+  document.getElementById('np-fb').textContent='Saved!';
+  setTimeout(()=>document.getElementById('np-fb').textContent='',2000);
+  renderNews();
+}
+function deleteNews(id){news=news.filter(n=>n.id!==id);save();renderNews();}
+
+/* ══════════════════════════════════════════
+   TODO
+══════════════════════════════════════════ */
+function renderTodo(){
+  let list=[...todos].reverse();
+  if(tdFilter==='done')list=list.filter(t=>t.done);
+  else{list=list.filter(t=>!t.done);if(tdFilter!=='all')list=list.filter(t=>t.pri===tdFilter);}
+  const el=document.getElementById('td-list');
+  if(!list.length){el.innerHTML='<div class="empty">No tasks here</div>';return;}
+  el.innerHTML=list.map(t=>`<div class="td-row p${t.pri}">
+    <input type="checkbox" ${t.done?'checked':''} onchange="toggleTodo('${t.id}')" style="width:auto;margin-top:2px;flex-shrink:0;cursor:pointer"/>
+    <div class="td-body">
+      <div class="td-title" style="${t.done?'text-decoration:line-through;color:var(--ink4)':''}">${t.title}</div>
+      <div class="td-meta">${t.subject||''} ${t.activity?'· '+t.activity:''} ${t.due?'· Due: '+t.due:''}</div>
+    </div>
+    <span class="badge b${t.pri}">${t.pri==='h'?'High':t.pri==='m'?'Med':'Low'}</span>
+    <span onclick="deleteTodo('${t.id}')" style="cursor:pointer;font-size:12px;color:var(--ink3);padding:0 3px;flex-shrink:0">✕</span>
+  </div>`).join('');
+}
+function filterTodo(f,el){
+  tdFilter=f;document.querySelectorAll('#page-todo .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderTodo();
+}
+function addTodo(){
+  const title=document.getElementById('td-title')?.value.trim();if(!title)return;
+  const subjId=document.getElementById('td-subj')?.value;
+  const subj=syllabus.find(s=>s.id===subjId);
+  todos.push({id:'td'+Date.now(),title,subject:subj?.name||'',
+    activity:document.getElementById('td-act')?.value||'',
+    due:document.getElementById('td-date')?.value||'',
+    pri:document.getElementById('td-pri')?.value||'m',done:false});
+  document.getElementById('td-title').value='';save();renderTodo();
+}
+function toggleTodo(id){const t=todos.find(x=>x.id===id);if(t)t.done=!t.done;save();renderTodo();}
+function deleteTodo(id){todos=todos.filter(x=>x.id!==id);save();renderTodo();}
+
+/* ══════════════════════════════════════════
+   SESSION LOG
+══════════════════════════════════════════ */
+function renderLog(){
+  const fs=document.getElementById('lf-subj')?.value,fa=document.getElementById('lf-act')?.value,fd=document.getElementById('lf-date')?.value;
+  let list=[...sessions].reverse();
+  if(fs)list=list.filter(s=>s.subjId===fs);
+  if(fa)list=list.filter(s=>s.activity===fa);
+  if(fd)list=list.filter(s=>s.date===fd);
+  document.getElementById('log-cnt').textContent=`(${list.length})`;
+  const el=document.getElementById('log-list');
+  if(!list.length){el.innerHTML='<div class="empty">No sessions found</div>';return;}
+  el.innerHTML=list.map(s=>{
+    const subj=syllabus.find(x=>x.id===s.subjId)||{name:'Unknown',color:'#aaa'};
+    return `<div class="sess-row">
+      <div class="sess-dot" style="background:${subj.color}"></div>
+      <div class="sess-body">
+        <div class="sess-title">${subj.name}${s.lessonName?' › '+s.lessonName:''}${s.topicName?' › '+s.topicName:''}</div>
+        <div class="sess-meta">${s.date}${s.time?' at '+s.time:''} · <span class="at ${actClass(s.activity)}">${actLabel(s.activity)}</span>${s.subtopic?' · '+s.subtopic:''}${s.mood?' · '+s.mood:''}</div>
+        ${s.notes?`<div style="font-size:10px;color:var(--ink3);margin-top:3px">${s.notes}</div>`:''}
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div class="sess-dur">${fmtDur(s.duration)}</div>
+        <div onclick="delSess('${s.id}')" style="font-size:10px;color:var(--red);cursor:pointer;margin-top:3px">delete</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function clearLogF(){
+  ['lf-subj','lf-act','lf-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});renderLog();
+}
+function delSess(id){sessions=sessions.filter(s=>s.id!==id);save();renderLog();}
+
+/* ══════════════════════════════════════════
+   OFF-SESSION LOG
+══════════════════════════════════════════ */
+function renderOffLog(){
+  const list=[...offSess].reverse();
+  document.getElementById('off-cnt').textContent=`(${list.length})`;
+  const el=document.getElementById('off-list');
+  if(!list.length){el.innerHTML='<div class="empty">No off-session activities logged</div>';return;}
+  el.innerHTML=list.map(s=>{
+    const ot=OFF_TYPES[s.type]||OFF_TYPES.other;
+    return `<div class="off-row">
+      <div class="off-icon">${ot.icon}</div>
+      <div class="off-body">
+        <div class="off-title">${ot.label}</div>
+        <div class="off-meta">${s.date}${s.time?' at '+s.time:''} ${s.notes?'· '+s.notes:''}</div>
+      </div>
+      <div class="off-dur">${fmtDur(s.duration)}</div>
+      <span onclick="delOff('${s.id}')" style="font-size:11px;color:var(--red);cursor:pointer;padding:0 4px">✕</span>
+    </div>`;
+  }).join('');
+}
+function addOffSess(){
+  const dur=parseInt(document.getElementById('off-dur')?.value)||0;if(!dur)return;
+  offSess.push({id:'o'+Date.now(),
+    type:document.getElementById('off-type')?.value||'other',
+    date:document.getElementById('off-date')?.value||new Date().toISOString().slice(0,10),
+    time:document.getElementById('off-time')?.value||'',
+    duration:dur,
+    notes:document.getElementById('off-notes')?.value.trim()||''});
+  save();document.getElementById('off-dur').value='';document.getElementById('off-notes').value='';
+  document.getElementById('off-fb').textContent='Logged!';
+  setTimeout(()=>document.getElementById('off-fb').textContent='',2000);
+  renderOffLog();
+}
+function delOff(id){offSess=offSess.filter(s=>s.id!==id);save();renderOffLog();}
+
+function quickOffLog(){
+  const dur=parseInt(document.getElementById('qa-dur')?.value)||0;if(!dur)return;
+  offSess.push({id:'o'+Date.now(),
+    type:document.getElementById('qa-type')?.value||'break',
+    date:new Date().toISOString().slice(0,10),
+    time:document.getElementById('qa-time')?.value||new Date().toTimeString().slice(0,5),
+    duration:dur,notes:''});
+  save();document.getElementById('qa-dur').value='';
+  document.getElementById('qa-fb').textContent='Logged!';
+  setTimeout(()=>document.getElementById('qa-fb').textContent='',2000);
+}
+
+/* ══════════════════════════════════════════
+   ADD SESSION MANUALLY
+══════════════════════════════════════════ */
+function addManual(){
+  const subjId=document.getElementById('a-subj')?.value;
+  const dur=parseInt(document.getElementById('a-dur')?.value)||0;
+  if(!subjId||!dur){document.getElementById('a-fb').textContent='Fill subject and duration.';return;}
+  const lessonId=document.getElementById('a-lesson')?.value;
+  const topicId=document.getElementById('a-topic-sel')?.value;
+  const subj=syllabus.find(s=>s.id===subjId);
+  const lesson=subj?.lessons.find(l=>l.id===lessonId);
+  const topic=lesson?.topics.find(t=>t.id===topicId);
+  sessions.push({id:'s'+Date.now(),subjId,lessonId,topicId,
+    lessonName:lesson?.name||'',topicName:topic?.name||'',
+    subtopic:document.getElementById('a-subtopic')?.value.trim()||'',
+    activity:document.getElementById('a-act')?.value||'reading',
+    date:document.getElementById('a-date')?.value||new Date().toISOString().slice(0,10),
+    time:document.getElementById('a-time')?.value||'',
+    duration:dur,
+    mood:document.getElementById('a-mood')?.value||'',
+    notes:document.getElementById('a-notes')?.value.trim()||''});
+  save();
+  document.getElementById('a-fb').textContent='Session logged!';
+  ['a-subtopic','a-dur','a-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  setTimeout(()=>document.getElementById('a-fb').textContent='',2500);
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+function init(){
+  document.getElementById('top-date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const today=new Date().toISOString().slice(0,10);
+  ['a-date','off-date','np-date','td-date'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=today;});
+  const now=new Date().toTimeString().slice(0,5);
+  ['a-time','off-time','qa-time'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=now;});
+  renderDash();
+  populateTimerDropdowns();
+  populateLogDropdown();
+  populateTodoDropdown();
+}
+
+init();
+</script>
+
+<script>
+function loginApp(){
+ const u=document.getElementById('loginUser').value;
+ const p=document.getElementById('loginPass').value;
+ if(u==='admin' && p==='11@Chuman'){
+   document.getElementById('loginScreen').style.display='none';
+   localStorage.setItem('apsc_auth','yes');
+ }else{
+   document.getElementById('loginMsg').innerText='Invalid ID or Password';
+ }
+}
+window.addEventListener('load',()=>{
+ if(localStorage.getItem('apsc_auth')==='yes'){
+   const el=document.getElementById('loginScreen');
+   if(el) el.style.display='none';
+ }
+});
+</script>
+
+
+<script>
+function logoutApp(){
+ localStorage.removeItem('apsc_auth');
+ location.reload();
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
